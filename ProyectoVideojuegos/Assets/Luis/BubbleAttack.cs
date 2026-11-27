@@ -19,7 +19,7 @@ public class BubbleAttack : MonoBehaviour
     public Diamante diamante;
     private movePlayer jugadorAtrapado;
     private Transform jugadorTransform;
-
+    private Rigidbody rbjugador;
     private bool tieneJugador = false;
 
     private Vector3 escalaOriginalJugador;
@@ -78,6 +78,9 @@ public class BubbleAttack : MonoBehaviour
     {
         // Aplicar stun.
         StunSystem stun = jugador.GetComponent<StunSystem>();
+        rbjugador = jugador.GetComponent<Rigidbody>();
+
+        rbjugador.isKinematic = true;
 
         if (stun.estaStuneado) return;
 
@@ -146,6 +149,7 @@ public class BubbleAttack : MonoBehaviour
 
     private void LiberarJugador()
     {
+        rbjugador.isKinematic = false;
         if (jugadorTransform == null)
         {
             Destroy(gameObject);
@@ -168,6 +172,7 @@ public class BubbleAttack : MonoBehaviour
         jugadorTransform = null;
         tieneJugador = false;
 
+        
         Destroy(gameObject);
     }
 }

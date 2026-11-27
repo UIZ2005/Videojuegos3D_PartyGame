@@ -16,7 +16,7 @@ public class Bomba : PowerUp
     private bool yaExplotando = false;
     private Vector3 escalaOriginal;
     private Diamante diamante;
-
+    private GameObject actplayer;
     private audiomanager Audiomanager;
     
     void Awake()
@@ -46,6 +46,11 @@ public class Bomba : PowerUp
     {
         if(Audiomanager!=null)
             Audiomanager.seleccionAudio(0);
+
+        if (puntoAgarre.parent != null)
+        {
+            actplayer = puntoAgarre.parent.gameObject;
+        }
 
         estaSostenida = true;
         apareciendo = false; // APAGAMOS LA ANIMACIÓN
@@ -118,7 +123,11 @@ public class Bomba : PowerUp
     {
         if (fueLanzada && !yaExplotando)
         {
-            Explosion(); 
+            if (collision.gameObject != actplayer)
+            {
+                Explosion();
+            }
+           
         }
     }
 }

@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class GroundPound : PowerUp
 {
+    [Header("Salto inicial")]
+    [SerializeField] private float fuerzaSaltoBomba = 15f;
+    [SerializeField] private float alturaSaltoBomba = 3f;
+
     [Header("Ground Pound")]
     [SerializeField] private float velocidadCaida = 20f;
     public GameObject visualPowerup;
@@ -24,6 +28,8 @@ public class GroundPound : PowerUp
 
     private Rigidbody rb;
 
+    private BoxCollider col;
+
     protected override void Start()
     {
         // 1. Iniciamos la animación de aparición heredada de PowerUp.cs
@@ -31,6 +37,7 @@ public class GroundPound : PowerUp
 
         // 2. Ejecutamos la lógica original de GroundPound
         rb = GetComponent<Rigidbody>();
+        col = GetComponent<BoxCollider>();
         Audiomanager = FindAnyObjectByType<audiomanager>();   
     }
 
@@ -54,6 +61,7 @@ public class GroundPound : PowerUp
         transform.localScale = escalaFinal; 
 
         rb.isKinematic = true;
+        col.isTrigger = true;
         jugador = puntoAgarre.GetComponentInParent<movePlayer>();
     }
 
@@ -66,12 +74,18 @@ public class GroundPound : PowerUp
         yaUsado = true;
 
         transform.SetParent(null);
+        if (jugador.estaPiso)
+        {
+            StartCoroutine(jumpPund());
+        }
+        else
+        {
+            jugador.IniciarGroundPound(velocidadCaida,this);
+        }
 
-        jugador.IniciarGroundPound(
-        velocidadCaida,
-        this);
 
         visualPowerup.SetActive(false);
+        Destroy(gameObject, tiempoAturdimiento);
     }
 
     public void EjecutarImpacto(Vector3 posicionImpacto)
@@ -149,8 +163,39 @@ public class GroundPound : PowerUp
         if (jugadorAfectado != null)
         {
             jugadorAfectado.desactivarquieto();
-            Destroy(gameObject);
+           
         }
+    }
+
+    private IEnumerator jumpPund()
+    {
+        Rigidbody pjRb = jugador.GetComponent<Rigidbody>();
+
+        if (pjRb == null)
+            yield break;
+
+        // Reiniciar la velocidad vertical.
+        Vector3 velocidad = pjRb.linearVelocity;
+        velocidad.y = 0f;
+        pjRb.linearVelocity = velocidad;
+
+        // Guardar la posición inicial.
+        float alturaInicial = pjRb.position.y;
+
+        // Ejecutar el salto.
+        pjRb.AddForce(
+            Vector3.up * fuerzaSaltoBomba,
+            ForceMode.Impulse
+        );
+
+        // Esperar hasta alcanzar la altura deseada.
+        while (pjRb.position.y < alturaInicial + alturaSaltoBomba)
+        {
+            yield return new WaitForFixedUpdate();
+        }
+
+        // Iniciar la caída.
+        jugador.IniciarGroundPound(velocidadCaida, this);
     }
 
     private void OnDrawGizmosSelected()
