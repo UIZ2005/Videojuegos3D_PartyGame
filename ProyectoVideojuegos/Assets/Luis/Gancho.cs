@@ -140,11 +140,17 @@ public class Gancho : PowerUp
         }
     }
 
-    private IEnumerator AtraerJugador(
-        Vector3 puntoObjetivo
-    )
+    private IEnumerator AtraerJugador(Vector3 puntoObjetivo)
     {
         if (jugador == null)
+        {
+            DestruirGancho();
+            yield break;
+        }
+
+        Rigidbody jugadorRb = jugador.GetComponent<Rigidbody>();
+
+        if (jugadorRb == null)
         {
             DestruirGancho();
             yield break;
@@ -155,49 +161,41 @@ public class Gancho : PowerUp
             movimientoJugador.activarquieto();
         }
 
+        // Evitar que la gravedad afecte la trayectoria.
+        bool gravedadOriginal = jugadorRb.useGravity;
+        jugadorRb.useGravity = false;
+
+        jugadorRb.linearVelocity = Vector3.zero;
+
         if (modeloLiana != null)
         {
             modeloLiana.gameObject.SetActive(true);
         }
 
-        while (true)
+        float distanciaFinal = 1.5f;
+
+        while (Vector3.Distance(jugadorRb.position, puntoObjetivo) > distanciaFinal)
         {
-            float distancia =
-                Vector3.Distance(
-                    jugador.position,
-                    puntoObjetivo
-                );
+            Vector3 nuevaPosicion = Vector3.MoveTowards(
+                jugadorRb.position,
+                puntoObjetivo,
+                velocidadAtraccion * Time.fixedDeltaTime
+            );
 
-            if (distancia <= 1.5f)
-                break;
-
-            Vector3 direccion =
-                (
-                    puntoObjetivo -
-                    jugador.position
-                ).normalized;
-
-            jugador.position +=
-                direccion *
-                velocidadAtraccion *
-                Time.deltaTime;
+            jugadorRb.MovePosition(nuevaPosicion);
 
             ActualizarLiana(
-                jugador.position,
+                jugadorRb.position,
                 puntoObjetivo
             );
 
-            yield return null;
+            yield return new WaitForFixedUpdate();
         }
 
-        Rigidbody jugadorRb =
-            jugador.GetComponent<Rigidbody>();
+        jugadorRb.linearVelocity = Vector3.zero;
 
-        if (jugadorRb != null)
-        {
-            jugadorRb.linearVelocity =
-                Vector3.zero;
-        }
+        // Restaurar gravedad.
+        jugadorRb.useGravity = gravedadOriginal;
 
         if (movimientoJugador != null)
         {
@@ -246,6 +244,8 @@ public class Gancho : PowerUp
 
     private void DestruirGancho()
     {
+        //Sonido de que el gancho no pego
+
         if (modeloLiana != null)
         {
             modeloLiana.gameObject.SetActive(false);
