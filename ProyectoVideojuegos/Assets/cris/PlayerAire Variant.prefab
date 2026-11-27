@@ -33,6 +33,10 @@ PrefabInstance:
       value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: textoObjetivo
+      value: 
+      objectReference: {fileID: 1659612677380275283}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       propertyPath: rayoDashDuration
       value: 0.1
       objectReference: {fileID: 0}
@@ -148,6 +152,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: -4455140622149862436}
   m_SourcePrefab: {fileID: 100100000, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+--- !u!114 &1659612677380275283 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 588270259477849100, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+  m_PrefabInstance: {fileID: 2243307464171116639}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &2244001783083291866 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1583276609440901, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}

@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -41,6 +42,7 @@ public class movePlayer : MonoBehaviour
 
     [Header("Objetivos")]
     public GameObject canvaObj;
+    public TextMeshProUGUI textoObjetivo;
 
     private Rigidbody rb;
 

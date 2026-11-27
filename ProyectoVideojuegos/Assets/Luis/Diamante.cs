@@ -1,17 +1,25 @@
+
 using System.Collections;
 using UnityEngine;
 
 public class Diamante : MonoBehaviour
 {
-    public float relentizacion=2f;
-    public float fuerzaSalida=10f;
+    [Header("Movimiento")]
+    public float relentizacion = 2f;
+    public float fuerzaSalida = 10f;
     public float fuerzaSalidaup = 5f;
     public float tiempodeespera;
+
+    [Header("Jugadores")]
+    public movePlayer[] jugadores;
+
     private Vector3 escalaOriginal;
-    private bool inplayer=false;
+    private bool inplayer = false;
     private Transform playertransfomr;
     private Rigidbody rb;
     private BoxCollider col;
+
+    private bool soltando = false;
 
     private void Awake()
     {
@@ -19,48 +27,123 @@ public class Diamante : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         col = GetComponent<BoxCollider>();
     }
+
+    private void Start()
+    {
+        ActualizarObjetivosSoltada();
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") && !inplayer)
+        if (!other.CompareTag("Player") || inplayer || soltando)
+            return;
+
+        movePlayer jugador = other.GetComponent<movePlayer>();
+
+        if (jugador == null)
+            return;
+
+        inplayer = true;
+        playertransfomr = other.transform;
+
+        col.isTrigger = true;
+        rb.isKinematic = true;
+
+        Transform agarreDiamante = jugador.diamante;
+
+        jugador.speed -= relentizacion;
+        jugador.condiamante = true;
+
+        transform.position = agarreDiamante.position;
+        transform.SetParent(agarreDiamante);
+        transform.localScale = escalaOriginal;
+
+        ActualizarObjetivosRecogida(jugador);
+    }
+
+    private void ActualizarObjetivosRecogida(movePlayer jugadorConDiamante)
+    {
+        foreach (movePlayer jugador in jugadores)
         {
-            other.GetComponent<movePlayer>().canvaObj.SetActive(true);
-            col.isTrigger = true;
-            rb.isKinematic = true;
-            playertransfomr = other.transform;
-            inplayer = true;
-            Transform agarrediamante = other.GetComponent<movePlayer>().diamante;
-            playertransfomr.gameObject.GetComponent<movePlayer>().speed -= relentizacion;
-            playertransfomr.gameObject.GetComponent<movePlayer>().condiamante = true;
-            transform.position = agarrediamante.position;
-            transform.SetParent(agarrediamante);
-            transform.localScale = escalaOriginal;
+            if (jugador == null)
+                continue;
+
+            jugador.canvaObj.SetActive(true);
+
+            if (jugador == jugadorConDiamante)
+            {
+                jugador.textoObjetivo.text =
+                    "Llevar el diamante al punto de extracción";
+            }
+            else
+            {
+                jugador.textoObjetivo.text =
+                    "Recuperar el diamante del " +
+                    ObtenerNombreEspiritu(jugadorConDiamante.numplayer);
+            }
         }
     }
 
-    //Modificacion aqui para que suelte correctamente el diamante con la mecanica de groundpound -suarez
+    private void ActualizarObjetivosSoltada()
+    {
+        foreach (movePlayer jugador in jugadores)
+        {
+            if (jugador == null)
+                continue;
+
+            jugador.canvaObj.SetActive(true);
+
+            jugador.textoObjetivo.text = "¡Se ha soltado la gema!";
+        }
+    }
+
+    private string ObtenerNombreEspiritu(int numeroJugador)
+    {
+        switch (numeroJugador)
+        {
+            case 1: return "Espíritu de agua";
+            case 2: return "Espíritu de fuego";
+            case 3: return "Espíritu de viento";
+            case 4: return "Espíritu de rayo";
+            default: return "otro jugador";
+        }
+    }
+
     public void soltardiamante()
     {
-        if (!inplayer || playertransfomr == null)
+        if (!inplayer || playertransfomr == null || soltando)
             return;
-        playertransfomr.GetComponent<movePlayer>().canvaObj.SetActive(false);
+
         StartCoroutine(hitdiamon());
     }
 
     IEnumerator hitdiamon()
     {
-        playertransfomr.gameObject.GetComponent<movePlayer>().condiamante = false;
-        playertransfomr.gameObject.GetComponent<movePlayer>().speed += relentizacion;
+        soltando = true;
+
+        movePlayer jugadorAnterior =
+            playertransfomr.GetComponent<movePlayer>();
+
+        jugadorAnterior.condiamante = false;
+        jugadorAnterior.speed += relentizacion;
+
         rb.isKinematic = false;
         col.isTrigger = false;
-        Vector3 direccionsoltar =
-               (-playertransfomr.forward * fuerzaSalida) +
-               (Vector3.up * fuerzaSalidaup);
+
+        Vector3 direccionSoltar =
+            (-playertransfomr.forward * fuerzaSalida) +
+            (Vector3.up * fuerzaSalidaup);
+
         transform.SetParent(null);
-        rb.AddForce(direccionsoltar, ForceMode.Impulse);
+        rb.AddForce(direccionSoltar, ForceMode.Impulse);
+
+        inplayer = false;
+        playertransfomr = null;
+
+        ActualizarObjetivosSoltada();
 
         yield return new WaitForSeconds(tiempodeespera);
 
-        inplayer = false;
-        yield return null;
+        soltando = false;
     }
 }
