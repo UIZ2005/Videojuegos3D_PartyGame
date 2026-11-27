@@ -98,6 +98,7 @@ MonoBehaviour:
   nombrePoder: Stun
   duracionAnimacion: 2
   velocidadCaida: 20
+  visualPowerup: {fileID: 7017810710073611686}
   radioImpacto: 5
   fuerzaEmpuje: 10
   fuerzaEmpujeVertical: 5
@@ -178,6 +179,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 282f1df624d04ad43ae9e82777c52159, type: 3}
+--- !u!1 &7017810710073611686 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 282f1df624d04ad43ae9e82777c52159, type: 3}
+  m_PrefabInstance: {fileID: 7900770020816562423}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7651498137150738204 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 282f1df624d04ad43ae9e82777c52159, type: 3}

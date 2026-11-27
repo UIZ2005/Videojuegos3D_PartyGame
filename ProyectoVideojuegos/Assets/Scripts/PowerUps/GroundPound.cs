@@ -6,6 +6,7 @@ public class GroundPound : PowerUp
 {
     [Header("Ground Pound")]
     [SerializeField] private float velocidadCaida = 20f;
+    public GameObject visualPowerup;
 
     [Header("Onda de choque")]
     [SerializeField] private float radioImpacto = 5f;
@@ -70,7 +71,7 @@ public class GroundPound : PowerUp
         velocidadCaida,
         this);
 
-        Destroy(gameObject, 0.5f);
+        visualPowerup.SetActive(false);
     }
 
     public void EjecutarImpacto(Vector3 posicionImpacto)
@@ -148,6 +149,7 @@ public class GroundPound : PowerUp
         if (jugadorAfectado != null)
         {
             jugadorAfectado.desactivarquieto();
+            Destroy(gameObject);
         }
     }
 

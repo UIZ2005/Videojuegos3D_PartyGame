@@ -140,10 +140,30 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1583276609440901, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3235199691633880782}
     - targetCorrespondingSourceObject: {fileID: 5016938586008127088, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6760249911799213134}
   m_SourcePrefab: {fileID: 100100000, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+--- !u!1 &1448942656311834678 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1583276609440901, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+  m_PrefabInstance: {fileID: 1449651449347945651}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-3235199691633880782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1448942656311834678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d93b8b164e79bd545b9b8f985024426e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::transform_ObjectDistance
 --- !u!95 &4770812388018606998 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 6209169516335884069, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
