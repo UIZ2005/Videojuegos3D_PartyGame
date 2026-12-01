@@ -45,6 +45,10 @@ PrefabInstance:
       value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: audioClip.Array.size
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       propertyPath: particulasRayoPrefab
       value: 
       objectReference: {fileID: 3689363767738395115, guid: d573a44011874d64ebb217a630e013da, type: 3}
