@@ -31,7 +31,6 @@ public class PlayerSelectionManager : MonoBehaviour
         public GameObject etiquetaListo;
 
         [Header("Elementos gráficos RawImage")]
-
         public RawImage personaje;
         public RawImage nombre;
 
@@ -56,7 +55,6 @@ public class PlayerSelectionManager : MonoBehaviour
         public Color colorElemento = Color.white;
 
         [Header("Recursos gráficos - Sprite")]
-
         public Sprite personaje;
         public Sprite nombre;
 
@@ -106,17 +104,29 @@ public class PlayerSelectionManager : MonoBehaviour
     public CharacterVisuals[] characterVisuals = new CharacterVisuals[4];
 
     [Header("BOTÓN DE INICIAR")]
-
     public GameObject btnIniciar;
 
     [Header("EFECTOS DE SELECCIÓN")]
-
     public float escalaExplorando = 1f;
     public float escalaConfirmado = 1.06f;
     public float alphaExplorando = 0.75f;
     public float alphaConfirmado = 1f;
     public float velocidadAnimacion = 12f;
     public float velocidadPulso = 4f;
+
+    [Header("SONIDOS DE SELECCIÓN")]
+
+    [Tooltip("AudioSource que reproducirá los sonidos del menú.")]
+    public AudioSource audioSourceSonidos;
+
+    [Tooltip("Sonido que se reproduce al cambiar de personaje.")]
+    public AudioClip sonidoCambioPersonaje;
+
+    [Tooltip("Sonido que se reproduce al confirmar un personaje.")]
+    public AudioClip sonidoConfirmacion;
+
+    [Range(0f, 1f)]
+    public float volumenSonidos = 1f;
 
     // ==========================================
     // VARIABLES INTERNAS
@@ -180,19 +190,15 @@ public class PlayerSelectionManager : MonoBehaviour
         for (int i = 0; i < players.Length; i++)
         {
             players[i] = new PlayerSlot();
-
             players[i].characterIndex = -1;
 
             ClearPlayerUI(i);
-
             ResetCardVisual(i);
 
             PlayerCardUI card = GetCard(i);
 
             if (card != null && card.panel != null)
-            {
                 card.panel.SetActive(false);
-            }
         }
 
         SelectedPlayerPrefabs.Clear();
@@ -209,18 +215,12 @@ public class PlayerSelectionManager : MonoBehaviour
     private void OnEnable()
     {
         if (controls == null)
-        {
             controls = new InputSystem_Actions();
-        }
 
         controls.Menu.Join.performed += OnJoinPerformed;
-
         controls.Menu.Navigate.performed += OnNavigatePerformed;
-
         controls.Menu.Navigate.canceled += OnNavigateCanceled;
-
         controls.Menu.Confirm.performed += OnConfirmPerformed;
-
         controls.Menu.Cancel.performed += OnCancelPerformed;
 
         controls.Menu.Enable();
@@ -232,13 +232,9 @@ public class PlayerSelectionManager : MonoBehaviour
             return;
 
         controls.Menu.Join.performed -= OnJoinPerformed;
-
         controls.Menu.Navigate.performed -= OnNavigatePerformed;
-
         controls.Menu.Navigate.canceled -= OnNavigateCanceled;
-
         controls.Menu.Confirm.performed -= OnConfirmPerformed;
-
         controls.Menu.Cancel.performed -= OnCancelPerformed;
 
         controls.Menu.Disable();
@@ -273,14 +269,16 @@ public class PlayerSelectionManager : MonoBehaviour
             slot.characterIndex >= 0 &&
             slot.characterIndex < characterVisuals.Length)
         {
-            targetBorder = characterVisuals[slot.characterIndex].colorElemento;
+            targetBorder =
+                characterVisuals[slot.characterIndex].colorElemento;
         }
 
         // Confirmado: borde sólido.
         // Explorando: borde que pulsa suavemente.
         targetBorder.a = confirmed
             ? 1f
-            : 0.35f + 0.25f * (Mathf.Sin(Time.unscaledTime * velocidadPulso) * 0.5f + 0.5f);
+            : 0.35f + 0.25f *
+              (Mathf.Sin(Time.unscaledTime * velocidadPulso) * 0.5f + 0.5f);
 
         float t = Time.unscaledDeltaTime * velocidadAnimacion;
 
@@ -291,20 +289,22 @@ public class PlayerSelectionManager : MonoBehaviour
 
         if (card.canvasGroup != null)
         {
-            card.canvasGroup.alpha =
-                Mathf.Lerp(card.canvasGroup.alpha, targetAlpha, t);
+            card.canvasGroup.alpha = Mathf.Lerp(
+                card.canvasGroup.alpha,
+                targetAlpha,
+                t);
         }
 
         if (card.borde != null)
         {
-            card.borde.color =
-                Color.Lerp(card.borde.color, targetBorder, t);
+            card.borde.color = Color.Lerp(
+                card.borde.color,
+                targetBorder,
+                t);
         }
 
         if (card.etiquetaListo != null)
-        {
             card.etiquetaListo.SetActive(confirmed);
-        }
     }
 
     private void ResetCardVisual(int i)
@@ -315,7 +315,8 @@ public class PlayerSelectionManager : MonoBehaviour
             return;
 
         if (card.panel != null)
-            card.panel.transform.localScale = Vector3.one * escalaExplorando;
+            card.panel.transform.localScale =
+                Vector3.one * escalaExplorando;
 
         if (card.canvasGroup != null)
             card.canvasGroup.alpha = alphaExplorando;
@@ -341,6 +342,18 @@ public class PlayerSelectionManager : MonoBehaviour
         }
 
         return playerCards[playerIndex];
+    }
+
+    // ==========================================
+    // SONIDOS
+    // ==========================================
+
+    private void ReproducirSonido(AudioClip clip)
+    {
+        if (audioSourceSonidos == null || clip == null)
+            return;
+
+        audioSourceSonidos.PlayOneShot(clip, volumenSonidos);
     }
 
     // ==========================================
@@ -380,16 +393,12 @@ public class PlayerSelectionManager : MonoBehaviour
         SetSprite(card.iconoHabilidad2, null);
         SetSprite(card.textoHabilidad2, null);
 
-        // Limpiar fondo del panel padre.
-
         if (card.panel != null)
         {
             Image background = card.panel.GetComponent<Image>();
 
             if (background != null)
-            {
                 background.sprite = null;
-            }
         }
     }
 
@@ -420,21 +429,15 @@ public class PlayerSelectionManager : MonoBehaviour
             return;
 
         players[slot].active = true;
-
         players[slot].device = device;
-
         players[slot].joinedFrame = Time.frameCount;
-
         players[slot].characterIndex = FindFirstAvailableCharacter();
 
         ResetCardVisual(slot);
-
         card.panel.SetActive(true);
 
         RefreshPlayerUI(slot);
-
         RefreshStoredSelections();
-
         UpdateStartButton();
     }
 
@@ -450,12 +453,10 @@ public class PlayerSelectionManager : MonoBehaviour
             return;
 
         Vector2 movement = context.ReadValue<Vector2>();
-
         int direction = 0;
 
         if (movement.x < -0.5f)
             direction = -1;
-
         else if (movement.x > 0.5f)
             direction = 1;
 
@@ -469,25 +470,24 @@ public class PlayerSelectionManager : MonoBehaviour
             return;
 
         players[playerIndex].lastHorizontalDirection = direction;
-
         NavigateCharacter(playerIndex, direction);
     }
 
-    private void OnNavigateCanceled(InputAction.CallbackContext context)
+    private void OnNavigateCanceled(
+        InputAction.CallbackContext context)
     {
         int playerIndex = FindPlayerByDevice(context.control.device);
 
         if (playerIndex >= 0)
-        {
             players[playerIndex].lastHorizontalDirection = 0;
-        }
     }
 
     // ==========================================
     // CONFIRMAR CON INPUT
     // ==========================================
 
-    private void OnConfirmPerformed(InputAction.CallbackContext context)
+    private void OnConfirmPerformed(
+        InputAction.CallbackContext context)
     {
         int playerIndex = FindPlayerByDevice(context.control.device);
 
@@ -504,7 +504,8 @@ public class PlayerSelectionManager : MonoBehaviour
     // CANCELAR / SALIR
     // ==========================================
 
-    private void OnCancelPerformed(InputAction.CallbackContext context)
+    private void OnCancelPerformed(
+        InputAction.CallbackContext context)
     {
         int playerIndex = FindPlayerByDevice(context.control.device);
 
@@ -512,13 +513,11 @@ public class PlayerSelectionManager : MonoBehaviour
             return;
 
         // Si estaba confirmado, vuelve a seleccionar.
-
         if (players[playerIndex].confirmed)
         {
             players[playerIndex].confirmed = false;
 
             RefreshStoredSelections();
-
             UpdateStartButton();
 
             return;
@@ -527,20 +526,15 @@ public class PlayerSelectionManager : MonoBehaviour
         PlayerCardUI card = GetCard(playerIndex);
 
         if (card != null && card.panel != null)
-        {
             card.panel.SetActive(false);
-        }
 
         ClearPlayerUI(playerIndex);
-
         ResetCardVisual(playerIndex);
 
         players[playerIndex] = new PlayerSlot();
-
         players[playerIndex].characterIndex = -1;
 
         RefreshStoredSelections();
-
         UpdateStartButton();
     }
 
@@ -588,7 +582,9 @@ public class PlayerSelectionManager : MonoBehaviour
         return -1;
     }
 
-    private bool IsCharacterAvailable(int characterIndex, int requestingPlayer)
+    private bool IsCharacterAvailable(
+        int characterIndex,
+        int requestingPlayer)
     {
         if (characterVisuals == null ||
             characterIndex < 0 ||
@@ -624,7 +620,6 @@ public class PlayerSelectionManager : MonoBehaviour
             return;
 
         int count = characterVisuals.Length;
-
         int currentIndex = players[playerIndex].characterIndex;
 
         if (currentIndex < 0)
@@ -641,15 +636,20 @@ public class PlayerSelectionManager : MonoBehaviour
 
             if (currentIndex < 0)
                 currentIndex = count - 1;
-
             else if (currentIndex >= count)
                 currentIndex = 0;
 
             if (IsCharacterAvailable(currentIndex, playerIndex))
             {
-                players[playerIndex].characterIndex = currentIndex;
+                int indiceAnterior =
+                    players[playerIndex].characterIndex;
 
+                players[playerIndex].characterIndex = currentIndex;
                 RefreshPlayerUI(playerIndex);
+
+                // Suena solo cuando la carta cambia realmente.
+                if (currentIndex != indiceAnterior)
+                    ReproducirSonido(sonidoCambioPersonaje);
 
                 return;
             }
@@ -677,45 +677,28 @@ public class PlayerSelectionManager : MonoBehaviour
             return;
         }
 
-        CharacterVisuals character = characterVisuals[characterIndex];
+        CharacterVisuals character =
+            characterVisuals[characterIndex];
 
         if (character == null)
             return;
 
-        // 1. IMAGEN DEL PERSONAJE
-
         SetSprite(card.personaje, character.personaje);
-
-        // 2. NOMBRE DEL PERSONAJE
-
         SetSprite(card.nombre, character.nombre);
 
-        // 3. PRIMER ICONO
-
         SetSprite(card.iconoHabilidad1, character.iconoHabilidad1);
-
-        // 4. TEXTO DEL PRIMER ICONO
-
         SetSprite(card.textoHabilidad1, character.textoHabilidad1);
 
-        // 5. SEGUNDO ICONO
-
         SetSprite(card.iconoHabilidad2, character.iconoHabilidad2);
-
-        // 6. TEXTO DEL SEGUNDO ICONO
-
         SetSprite(card.textoHabilidad2, character.textoHabilidad2);
-
-        // 7. FONDO DEL PANEL PADRE
 
         if (card.panel != null)
         {
-            Image background = card.panel.GetComponent<Image>();
+            Image background =
+                card.panel.GetComponent<Image>();
 
             if (background != null)
-            {
                 background.sprite = character.fondo;
-            }
         }
     }
 
@@ -728,34 +711,43 @@ public class PlayerSelectionManager : MonoBehaviour
         if (players[playerIndex].confirmed)
             return;
 
-        int characterIndex = players[playerIndex].characterIndex;
+        int characterIndex =
+            players[playerIndex].characterIndex;
 
         if (characterIndex < 0 ||
             characterIndex >= characterVisuals.Length)
+        {
             return;
+        }
 
         if (!IsCharacterAvailable(characterIndex, playerIndex))
         {
-            players[playerIndex].characterIndex =
-                FindFirstAvailableCharacter();
+            int nuevoIndice = FindFirstAvailableCharacter();
 
+            players[playerIndex].characterIndex = nuevoIndice;
             RefreshPlayerUI(playerIndex);
+
+            if (nuevoIndice >= 0 && nuevoIndice != characterIndex)
+                ReproducirSonido(sonidoCambioPersonaje);
 
             return;
         }
 
-        CharacterVisuals character = characterVisuals[characterIndex];
+        CharacterVisuals character =
+            characterVisuals[characterIndex];
 
         if (character.characterPrefab == null ||
             character.personaje == null)
+        {
             return;
+        }
 
         players[playerIndex].confirmed = true;
 
+        ReproducirSonido(sonidoConfirmacion);
+
         RefreshStoredSelections();
-
         RefreshOtherPlayerSelections();
-
         UpdateStartButton();
     }
 
@@ -774,7 +766,8 @@ public class PlayerSelectionManager : MonoBehaviour
 
             if (!IsCharacterAvailable(currentIndex, i))
             {
-                players[i].characterIndex = FindFirstAvailableCharacter();
+                players[i].characterIndex =
+                    FindFirstAvailableCharacter();
 
                 RefreshPlayerUI(i);
             }
@@ -788,9 +781,7 @@ public class PlayerSelectionManager : MonoBehaviour
     private void RefreshStoredSelections()
     {
         SelectedPlayerPrefabs.Clear();
-
         SelectedPlayerSprites.Clear();
-
         SelectedPlayerDevices.Clear();
 
         for (int i = 0; i < players.Length; i++)
@@ -798,18 +789,20 @@ public class PlayerSelectionManager : MonoBehaviour
             if (!players[i].active || !players[i].confirmed)
                 continue;
 
-            int characterIndex = players[i].characterIndex;
+            int characterIndex =
+                players[i].characterIndex;
 
             if (characterIndex < 0 ||
                 characterIndex >= characterVisuals.Length)
+            {
                 continue;
+            }
 
-            CharacterVisuals character = characterVisuals[characterIndex];
+            CharacterVisuals character =
+                characterVisuals[characterIndex];
 
             SelectedPlayerPrefabs.Add(character.characterPrefab);
-
             SelectedPlayerSprites.Add(character.personaje);
-
             SelectedPlayerDevices.Add(players[i].device);
         }
     }
@@ -821,7 +814,6 @@ public class PlayerSelectionManager : MonoBehaviour
     public bool PrepareMatchConfiguration()
     {
         int activePlayers = 0;
-
         int confirmedPlayers = 0;
 
         for (int i = 0; i < players.Length; i++)
@@ -843,7 +835,8 @@ public class PlayerSelectionManager : MonoBehaviour
                 return false;
             }
 
-            CharacterVisuals character = characterVisuals[characterIndex];
+            CharacterVisuals character =
+                characterVisuals[characterIndex];
 
             if (character.characterPrefab == null ||
                 character.personaje == null)
@@ -889,7 +882,6 @@ public class PlayerSelectionManager : MonoBehaviour
             return;
 
         int activePlayers = 0;
-
         int confirmedPlayers = 0;
 
         for (int i = 0; i < players.Length; i++)

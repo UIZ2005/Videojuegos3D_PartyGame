@@ -8537,8 +8537,8 @@ MonoBehaviour:
     iconoHabilidad2: {fileID: 1670714621}
     textoHabilidad2: {fileID: 0}
   - panel: {fileID: 813263125}
-    canvasGroup: {fileID: 0}
-    borde: {fileID: 0}
+    canvasGroup: {fileID: 813263129}
+    borde: {fileID: 1891199242}
     etiquetaListo: {fileID: 0}
     personaje: {fileID: 1310863611}
     nombre: {fileID: 518170208}
@@ -8547,8 +8547,8 @@ MonoBehaviour:
     iconoHabilidad2: {fileID: 801109485}
     textoHabilidad2: {fileID: 0}
   - panel: {fileID: 309186895}
-    canvasGroup: {fileID: 0}
-    borde: {fileID: 0}
+    canvasGroup: {fileID: 309186899}
+    borde: {fileID: 523481026}
     etiquetaListo: {fileID: 0}
     personaje: {fileID: 1085874318}
     nombre: {fileID: 1143385962}
@@ -8604,6 +8604,10 @@ MonoBehaviour:
   alphaConfirmado: 1
   velocidadAnimacion: 12
   velocidadPulso: 4
+  audioSourceSonidos: {fileID: 1350149378}
+  sonidoCambioPersonaje: {fileID: 8300000, guid: 25b9fba05f43d344880decf163d16556, type: 3}
+  sonidoConfirmacion: {fileID: 8300000, guid: 36d5ff2db58c4c14bb87f964c9f7bb20, type: 3}
+  volumenSonidos: 1
 --- !u!4 &1185513122
 Transform:
   m_ObjectHideFlags: 0
@@ -9358,6 +9362,135 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2fe6aa5fdb8326048b0d416bf9e28e49, type: 3}
+--- !u!1 &1350149377
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1350149379}
+  - component: {fileID: 1350149378}
+  m_Layer: 0
+  m_Name: Audio Source
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1350149378
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350149377}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1350149379
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350149377}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 432.29593, y: 132.43628, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1397289595
 GameObject:
   m_ObjectHideFlags: 0
@@ -19863,7 +19996,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2142470497}
         m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
         m_MethodName: PlayOneShot
         m_Mode: 2
@@ -31892,3 +32025,4 @@ SceneRoots:
   - {fileID: 2109352588}
   - {fileID: 1435749663}
   - {fileID: 932946587}
+  - {fileID: 1350149379}
