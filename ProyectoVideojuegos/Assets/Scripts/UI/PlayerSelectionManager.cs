@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,6 +20,16 @@ public class PlayerSelectionManager : MonoBehaviour
         [Header("Panel principal")]
         public GameObject panel;
 
+        [Header("Estado visual")]
+        [Tooltip("CanvasGroup del panel, controla la opacidad.")]
+        public CanvasGroup canvasGroup;
+
+        [Tooltip("Imagen de marco (hijo del panel) que se enciende al explorar o confirmar.")]
+        public Image borde;
+
+        [Tooltip("Opcional: texto o imagen 'LISTO' que aparece al confirmar.")]
+        public GameObject etiquetaListo;
+
         [Header("Elementos gráficos RawImage")]
 
         public RawImage personaje;
@@ -42,6 +51,9 @@ public class PlayerSelectionManager : MonoBehaviour
     {
         [Header("Identificación")]
         public string nombrePersonaje;
+
+        [Header("Color del elemento")]
+        public Color colorElemento = Color.white;
 
         [Header("Recursos gráficos - Sprite")]
 
@@ -96,6 +108,15 @@ public class PlayerSelectionManager : MonoBehaviour
     [Header("BOTÓN DE INICIAR")]
 
     public GameObject btnIniciar;
+
+    [Header("EFECTOS DE SELECCIÓN")]
+
+    public float escalaExplorando = 1f;
+    public float escalaConfirmado = 1.06f;
+    public float alphaExplorando = 0.75f;
+    public float alphaConfirmado = 1f;
+    public float velocidadAnimacion = 12f;
+    public float velocidadPulso = 4f;
 
     // ==========================================
     // VARIABLES INTERNAS
@@ -164,6 +185,8 @@ public class PlayerSelectionManager : MonoBehaviour
 
             ClearPlayerUI(i);
 
+            ResetCardVisual(i);
+
             PlayerCardUI card = GetCard(i);
 
             if (card != null && card.panel != null)
@@ -219,6 +242,89 @@ public class PlayerSelectionManager : MonoBehaviour
         controls.Menu.Cancel.performed -= OnCancelPerformed;
 
         controls.Menu.Disable();
+    }
+
+    // ==========================================
+    // ANIMACIÓN DE LAS TARJETAS
+    // ==========================================
+
+    private void Update()
+    {
+        for (int i = 0; i < players.Length; i++)
+            AnimateCard(i);
+    }
+
+    private void AnimateCard(int i)
+    {
+        PlayerCardUI card = GetCard(i);
+
+        if (card == null || card.panel == null || !card.panel.activeSelf)
+            return;
+
+        PlayerSlot slot = players[i];
+        bool confirmed = slot.confirmed;
+
+        float targetScale = confirmed ? escalaConfirmado : escalaExplorando;
+        float targetAlpha = confirmed ? alphaConfirmado : alphaExplorando;
+
+        Color targetBorder = Color.white;
+
+        if (characterVisuals != null &&
+            slot.characterIndex >= 0 &&
+            slot.characterIndex < characterVisuals.Length)
+        {
+            targetBorder = characterVisuals[slot.characterIndex].colorElemento;
+        }
+
+        // Confirmado: borde sólido.
+        // Explorando: borde que pulsa suavemente.
+        targetBorder.a = confirmed
+            ? 1f
+            : 0.35f + 0.25f * (Mathf.Sin(Time.unscaledTime * velocidadPulso) * 0.5f + 0.5f);
+
+        float t = Time.unscaledDeltaTime * velocidadAnimacion;
+
+        card.panel.transform.localScale = Vector3.Lerp(
+            card.panel.transform.localScale,
+            Vector3.one * targetScale,
+            t);
+
+        if (card.canvasGroup != null)
+        {
+            card.canvasGroup.alpha =
+                Mathf.Lerp(card.canvasGroup.alpha, targetAlpha, t);
+        }
+
+        if (card.borde != null)
+        {
+            card.borde.color =
+                Color.Lerp(card.borde.color, targetBorder, t);
+        }
+
+        if (card.etiquetaListo != null)
+        {
+            card.etiquetaListo.SetActive(confirmed);
+        }
+    }
+
+    private void ResetCardVisual(int i)
+    {
+        PlayerCardUI card = GetCard(i);
+
+        if (card == null)
+            return;
+
+        if (card.panel != null)
+            card.panel.transform.localScale = Vector3.one * escalaExplorando;
+
+        if (card.canvasGroup != null)
+            card.canvasGroup.alpha = alphaExplorando;
+
+        if (card.borde != null)
+            card.borde.color = new Color(1f, 1f, 1f, 0f);
+
+        if (card.etiquetaListo != null)
+            card.etiquetaListo.SetActive(false);
     }
 
     // ==========================================
@@ -306,6 +412,8 @@ public class PlayerSelectionManager : MonoBehaviour
         if (slot < 0)
             return;
 
+        Debug.Log($"Jugador {slot} unido con {device.displayName}");
+
         PlayerCardUI card = GetCard(slot);
 
         if (card == null || card.panel == null)
@@ -318,6 +426,8 @@ public class PlayerSelectionManager : MonoBehaviour
         players[slot].joinedFrame = Time.frameCount;
 
         players[slot].characterIndex = FindFirstAvailableCharacter();
+
+        ResetCardVisual(slot);
 
         card.panel.SetActive(true);
 
@@ -422,6 +532,8 @@ public class PlayerSelectionManager : MonoBehaviour
         }
 
         ClearPlayerUI(playerIndex);
+
+        ResetCardVisual(playerIndex);
 
         players[playerIndex] = new PlayerSlot();
 
