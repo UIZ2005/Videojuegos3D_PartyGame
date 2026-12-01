@@ -63,6 +63,8 @@ public class Respawn : MonoBehaviour
     }
     IEnumerator apareciendo(movePlayer jugador, Transform spawnSeleccionado)
     {
+        yield return new WaitForSeconds(0.5f);
+
         jugador.transform.SetPositionAndRotation(
                 spawnSeleccionado.position,
                 spawnSeleccionado.rotation
