@@ -107,6 +107,7 @@ public class Bomba : PowerUp
 
                 if (item.CompareTag("Player"))
                 {
+                    actplayer.GetComponent<movePlayer>().celebrar();
                     item.gameObject.GetComponent<StunSystem>().AplicarStun(TiempoStun);
                 }
 

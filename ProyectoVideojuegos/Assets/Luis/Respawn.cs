@@ -26,7 +26,7 @@ public class Respawn : MonoBehaviour
 
         if (jugador == null)
             return;
-
+        jugador.caer();
         reAparecer(jugador);
     }
 
