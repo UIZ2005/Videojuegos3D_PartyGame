@@ -34,7 +34,8 @@ public class movePlayer : MonoBehaviour
     [Header("Rayo (Player 4)")]
     public float rayoDashForce = 80f;
     public float rayoDashDuration = 0.2f;
-    public GameObject particulasRayoPrefab; 
+    public GameObject particulasRayoPrefab;
+    public AudioClip sonidoDashRayo;
 
     [Header("Mira")]
     public float rotationSpeed = 15f;
@@ -88,14 +89,11 @@ public class movePlayer : MonoBehaviour
     private AudioSource audioSource;
     public AudioClip[] audioClip;
 
-
     // poder de dash fuego
-   
     private PoderElemental poderElemental;
     private bool bloqueadoPorPoder = false;
     private bool empujado = false;
     private Coroutine rutinaEmpuje;
-
 
     public void Awake()
     {
@@ -114,19 +112,30 @@ public class movePlayer : MonoBehaviour
     private void OnAttack(InputValue context)
     {
         if (!context.isPressed) return;
-        if (poderElemental == null && numplayer > 0 && numplayer <= players.Length)
-            poderElemental = players[numplayer - 1].GetComponent<PoderElemental>();
 
-        if (poderElemental != null)
+        // Evita que PoderElemental intercepte al Personaje 4, manteniendo intactos los demás personajes
+        if (numplayer != 4)
         {
-            poderElemental.IntentarActivar();
-            return;
+            if (numplayer > 0 && numplayer <= players.Length && players[numplayer - 1] != null)
+                poderElemental = players[numplayer - 1].GetComponent<PoderElemental>();
+
+            if (poderElemental != null)
+            {
+                poderElemental.IntentarActivar();
+                return;
+            }
         }
+
         if (!ataqueDisponible) return;
         if (quieto || haciendoGroundPound || haciendoDash) return;
 
-        if (audioClip[3] != null)
+        // Reproduce el sonido de ataque general solo si no es Player 4 (o si Player 4 aún no tiene su clip propio)
+        if ((numplayer != 4 || sonidoDashRayo == null) &&
+            audioSource != null && audioClip != null && audioClip.Length > 3 && audioClip[3] != null)
+        {
             audioSource.PlayOneShot(audioClip[3]);
+        }
+
         switch (numplayer)
         {
             case 1:
@@ -151,6 +160,11 @@ public class movePlayer : MonoBehaviour
                 break;
             case 4:
                 attackCooldown = 6f;
+                if (audioSource != null && sonidoDashRayo != null)
+                {
+                    audioSource.clip = null;
+                    audioSource.PlayOneShot(sonidoDashRayo);
+                }
                 StartCoroutine(DashRayoEspecial());
                 break;
         }
@@ -173,45 +187,75 @@ public class movePlayer : MonoBehaviour
 
     IEnumerator DashRayoEspecial()
     {
-        haciendoDash = true; 
+        haciendoDash = true;
 
-        GameObject rastroParticulas = null;
-        if (particulasRayoPrefab != null)
+        // 1. Ocultar el modelo del Personaje 4 para que parezca que se transforma en rayo
+        Renderer[] renderersJugador = null;
+        if (numplayer > 0 && numplayer <= players.Length && players[numplayer - 1] != null)
         {
-            rastroParticulas = Instantiate(particulasRayoPrefab, transform.position, transform.rotation, transform);
+            renderersJugador = players[numplayer - 1].GetComponentsInChildren<Renderer>();
+            foreach (var r in renderersJugador)
+            {
+                r.enabled = false;
+            }
         }
 
+        // 2. Calcular dirección del dash según la cámara y el input
         Vector3 direccionAdelante = camara.transform.forward;
         Vector3 direccionDerecha = camara.transform.right;
-        direccionAdelante.y = 0f; direccionDerecha.y = 0f;
-        direccionAdelante.Normalize(); direccionDerecha.Normalize();
+        direccionAdelante.y = 0f;
+        direccionDerecha.y = 0f;
+        direccionAdelante.Normalize();
+        direccionDerecha.Normalize();
 
         Vector3 direccionDash = direccionDerecha * moveInput.x + direccionAdelante * moveInput.y;
         if (direccionDash.sqrMagnitude < 0.01f) direccionDash = transform.forward;
         direccionDash.Normalize();
 
-        Vector3 velocidadDash = direccionDash * rayoDashForce;
-        velocidadDash.y = rb.linearVelocity.y;
-        rb.linearVelocity = velocidadDash;
+        // 3. Instanciar el prefab del rayo y enlazar punto de origen con el jugador
+        Vector3 puntoOrigen = transform.position + Vector3.up * 0.6f;
+        GameObject objetoRayo = null;
+        RayoDashVFX rayoVFX = null;
 
+        if (particulasRayoPrefab != null)
+        {
+            objetoRayo = Instantiate(particulasRayoPrefab, puntoOrigen, Quaternion.LookRotation(direccionDash));
+            rayoVFX = objetoRayo.GetComponentInChildren<RayoDashVFX>(true);
+            if (rayoVFX != null)
+            {
+                rayoVFX.Iniciar(puntoOrigen, transform);
+            }
+        }
+
+        // 4. Impulso rápido tipo rayo (FixedUpdate lo respeta porque haciendoDash == true)
+        Vector3 velocidadDash = direccionDash * rayoDashForce;
+        velocidadDash.y = 0f;
+        rb.linearVelocity = velocidadDash;
         rb.MoveRotation(Quaternion.LookRotation(direccionDash, Vector3.up));
 
         yield return new WaitForSeconds(rayoDashDuration);
 
+        // 5. Frenar el impulso de 80f al terminar para evitar deslizamiento infinito
+        rb.linearVelocity = direccionDash * speed;
         haciendoDash = false;
 
-        if (rastroParticulas != null)
+        // 6. Volver a hacer visible al Personaje 4
+        if (renderersJugador != null)
         {
-            rastroParticulas.transform.SetParent(null);
-            
-            ParticleSystem ps = rastroParticulas.GetComponent<ParticleSystem>();
-            if (ps != null)
+            foreach (var r in renderersJugador)
             {
-                var emission = ps.emission;
-                emission.enabled = false;
+                if (r != null) r.enabled = true;
             }
-            
-            Destroy(rastroParticulas, 2f);
+        }
+
+        // 7. Desvanecer el LineRenderer del rayo suavemente
+        if (rayoVFX != null)
+        {
+            rayoVFX.FinalizarYDesvanecer();
+        }
+        else if (objetoRayo != null)
+        {
+            Destroy(objetoRayo, 0.3f);
         }
     }
 
@@ -224,8 +268,12 @@ public class movePlayer : MonoBehaviour
         {
             anim.SetBool("walk", true);
 
-            if (audioSource.isPlaying)
+            // Solo detiene el audio si estaba sonando un clip de Idle, sin cortar el dash
+            if (audioSource != null && audioSource.isPlaying && audioSource.clip != null)
+            {
                 audioSource.Stop();
+                audioSource.clip = null;
+            }
         }
         else
         {
@@ -252,11 +300,10 @@ public class movePlayer : MonoBehaviour
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
 
-            if (audioClip[2] != null)
+            if (audioSource != null && audioClip != null && audioClip.Length > 2 && audioClip[2] != null)
                 audioSource.PlayOneShot(audioClip[2]);
             coyoteTimeCounter = 0f;
         }
-
     }
 
     private void OnInteract(InputValue context)
@@ -266,10 +313,10 @@ public class movePlayer : MonoBehaviour
         if (poderSostenido != null)
         {
             Vector3 direccionUso = (transform.forward * fuerzaUsoHaciaAdelante) + (Vector3.up * fuerzaUsoHaciaArriba);
-            if (audioClip[4] != null)
+            if (audioSource != null && audioClip != null && audioClip.Length > 4 && audioClip[4] != null)
                 audioSource.PlayOneShot(audioClip[4]);
             poderSostenido.Usar(direccionUso);
-            
+
             if (!poderSostenido.SigueEnManoTrasUsar())
                 poderSostenido = null;
         }
@@ -299,6 +346,7 @@ public class movePlayer : MonoBehaviour
         velocidad.x = 0f; velocidad.z = 0f; velocidad.y = -velocidadCaida;
         rb.linearVelocity = velocidad;
     }
+
     private void Update()
     {
         bool estabaEnPiso = estaPiso;
@@ -449,12 +497,9 @@ public class movePlayer : MonoBehaviour
         players[jugador - 1].SetActive(true);
         anim = players[jugador - 1].GetComponent<Animator>();
         poderElemental = players[jugador - 1].GetComponent<PoderElemental>();
-
     }
 
-
     // PARA PODERES EN SCRIPT APARTE
-
     public bool PuedeUsarPoder =>
         !quieto && !haciendoGroundPound && !haciendoDash && !empujado && !bloqueadoPorPoder;
 
@@ -540,7 +585,7 @@ public class movePlayer : MonoBehaviour
 
     private void ReproducirIdle()
     {
-        if (audioSource == null || audioClip.Length < 2) return;
+        if (audioSource == null || audioClip == null || audioClip.Length < 2) return;
 
         if (!audioSource.isPlaying)
         {
@@ -549,28 +594,32 @@ public class movePlayer : MonoBehaviour
             audioSource.Play();
         }
     }
+
     public void ReproducirRecogerGema(bool gema)
     {
+        if (audioSource == null || audioClip == null) return;
+
         if (gema)
         {
-            if (audioClip[5] != null)
+            if (audioClip.Length > 5 && audioClip[5] != null)
                 audioSource.PlayOneShot(audioClip[5]);
         }
         else
         {
-            if (audioClip[6] != null)
+            if (audioClip.Length > 6 && audioClip[6] != null)
                 audioSource.PlayOneShot(audioClip[6]);
         }
-        
     }
+
     public void celebrar()
     {
-        if (audioClip[7] != null)
+        if (audioSource != null && audioClip != null && audioClip.Length > 7 && audioClip[7] != null)
             audioSource.PlayOneShot(audioClip[7]);
     }
+
     public void caer()
     {
-        if (audioClip[8]!=null)
-        audioSource.PlayOneShot(audioClip[8]);
+        if (audioSource != null && audioClip != null && audioClip.Length > 8 && audioClip[8] != null)
+            audioSource.PlayOneShot(audioClip[8]);
     }
 }
