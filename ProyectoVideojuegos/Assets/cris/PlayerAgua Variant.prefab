@@ -29,6 +29,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1752850962957304426}
     - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: sonidoPasos
+      value: 
+      objectReference: {fileID: 8300000, guid: 89f525b3a88d8f64085102c1c3a9e4ce, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       propertyPath: dashDuration
       value: 0.2
       objectReference: {fileID: 0}

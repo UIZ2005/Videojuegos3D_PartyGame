@@ -25,6 +25,10 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: sonidoPasos
+      value: 
+      objectReference: {fileID: 8300000, guid: 89f525b3a88d8f64085102c1c3a9e4ce, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       propertyPath: dashDuration
       value: 0.2
       objectReference: {fileID: 0}
@@ -45,9 +49,49 @@ PrefabInstance:
       value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: audioClip.Array.size
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       propertyPath: particulasRayoPrefab
       value: 
       objectReference: {fileID: 1851587404099773388, guid: fe4fb9dd151fabe4c8ade140f60e6f46, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: f64963d590a771a41a0cb6478e08460e, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: f64963d590a771a41a0cb6478e08460e, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 4c977094d9fb91d4c9b014e6210489bb, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[3]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b81206177df08c49be0861b03b9ab99, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[4]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b81206177df08c49be0861b03b9ab99, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[5]'
+      value: 
+      objectReference: {fileID: 8300000, guid: dbf648762e0f82d43b6db619d7bd4e1a, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[6]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 9e6ca5bd1773db04aa6ea28f34486173, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[7]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 99d2f45fd1abd264ea24213a35044569, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[8]'
+      value: 
+      objectReference: {fileID: 8300000, guid: d71b5e2eaa4958042a66812e9976a241, type: 3}
     - target: {fileID: 457883978239380051, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       propertyPath: m_LocalPosition.y
       value: 1.4611387
@@ -96,6 +140,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: d1186a538dfcb3441aba4b403cdd02f8, type: 2}
+    - target: {fileID: 5038069900804788535, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 99d2f45fd1abd264ea24213a35044569, type: 3}
     - target: {fileID: 6852259481946134854, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.72463
