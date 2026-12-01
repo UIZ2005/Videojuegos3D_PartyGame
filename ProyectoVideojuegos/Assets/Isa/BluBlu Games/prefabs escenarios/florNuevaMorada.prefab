@@ -531,7 +531,8 @@ GameObject:
   - component: {fileID: 1514617633742458086}
   - component: {fileID: 5821348045095215512}
   - component: {fileID: 8713648500431949539}
-  m_Layer: 0
+  - component: {fileID: 3308134312423290799}
+  m_Layer: 3
   m_Name: ramo diezmadas_01 - Default_0.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -547,8 +548,8 @@ Transform:
   m_GameObject: {fileID: 3057653007615789703}
   serializedVersion: 2
   m_LocalRotation: {x: 1, y: 0, z: -0, w: 0.00000019470718}
-  m_LocalPosition: {x: 0.031207561, y: 0.67055523, z: 0.061746947}
-  m_LocalScale: {x: 1.9850513, y: 1.985052, z: 1.985052}
+  m_LocalPosition: {x: 0.028, y: 0.695, z: 0.07}
+  m_LocalScale: {x: 2.777285, y: 1.985052, z: 3.54967}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1679389408847339670}
@@ -610,6 +611,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &3308134312423290799
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3057653007615789703}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2977312787802867718, guid: 159331a249bcefe4eb620be73a5bb2dd, type: 3}
 --- !u!1 &3083044065189518454
 GameObject:
   m_ObjectHideFlags: 0
