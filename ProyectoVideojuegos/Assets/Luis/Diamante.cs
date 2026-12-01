@@ -53,6 +53,7 @@ public class Diamante : MonoBehaviour
 
         jugador.speed -= relentizacion;
         jugador.condiamante = true;
+        jugador.ReproducirRecogerGema(true);
 
         transform.position = agarreDiamante.position;
         transform.SetParent(agarreDiamante);
@@ -127,6 +128,7 @@ public class Diamante : MonoBehaviour
             playertransfomr.GetComponent<movePlayer>();
 
         jugadorAnterior.condiamante = false;
+        jugadorAnterior.ReproducirRecogerGema(false);
         jugadorAnterior.speed += relentizacion;
 
         rb.isKinematic = false;

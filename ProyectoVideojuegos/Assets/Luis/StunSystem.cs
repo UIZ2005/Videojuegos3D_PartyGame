@@ -8,9 +8,11 @@ public class StunSystem : MonoBehaviour
     private float tiempoStun = 0f;
 
     private movePlayer jugador;
-
+    private AudioSource audioSource;
+    public AudioClip audioClip;
     private void Awake()
     {
+        audioSource = GetComponent<AudioSource>();
         jugador = GetComponent<movePlayer>();
     }
 
@@ -20,7 +22,7 @@ public class StunSystem : MonoBehaviour
 
         estaStuneado = true;
         tiempoStun = duracion;
-
+        audioSource.PlayOneShot(audioClip);
         jugador.anim.SetBool("stun", true);
         jugador.activarquieto();
     }

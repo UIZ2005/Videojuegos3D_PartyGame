@@ -85,7 +85,8 @@ public class movePlayer : MonoBehaviour
     public GameObject[] players;
     public int numplayer;
     public Animator anim;
-
+    private AudioSource audioSource;
+    public AudioClip[] audioClip;
 
 
     // poder de dash fuego
@@ -98,6 +99,7 @@ public class movePlayer : MonoBehaviour
 
     public void Awake()
     {
+        audioSource = GetComponent<AudioSource>();
         rb = GetComponent<Rigidbody>();
         rb.constraints |= RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
         Cursor.lockState = CursorLockMode.Locked;
@@ -123,6 +125,8 @@ public class movePlayer : MonoBehaviour
         if (!ataqueDisponible) return;
         if (quieto || haciendoGroundPound || haciendoDash) return;
 
+        if (audioClip[3] != null)
+            audioSource.PlayOneShot(audioClip[3]);
         switch (numplayer)
         {
             case 1:
@@ -219,10 +223,14 @@ public class movePlayer : MonoBehaviour
         if (moveInput != Vector2.zero)
         {
             anim.SetBool("walk", true);
+
+            if (audioSource.isPlaying)
+                audioSource.Stop();
         }
         else
         {
             anim.SetBool("walk", false);
+            ReproducirIdle();
         }
     }
 
@@ -243,6 +251,9 @@ public class movePlayer : MonoBehaviour
         if (coyoteTimeCounter > 0f)
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+
+            if (audioClip[2] != null)
+                audioSource.PlayOneShot(audioClip[2]);
             coyoteTimeCounter = 0f;
         }
 
@@ -255,6 +266,8 @@ public class movePlayer : MonoBehaviour
         if (poderSostenido != null)
         {
             Vector3 direccionUso = (transform.forward * fuerzaUsoHaciaAdelante) + (Vector3.up * fuerzaUsoHaciaArriba);
+            if (audioClip[4] != null)
+                audioSource.PlayOneShot(audioClip[4]);
             poderSostenido.Usar(direccionUso);
             
             if (!poderSostenido.SigueEnManoTrasUsar())
@@ -525,6 +538,39 @@ public class movePlayer : MonoBehaviour
         Gizmos.DrawWireSphere(pies + Vector3.up * Mathf.Max(alturaCuerpo - radioCuerpo, radioCuerpo + 0.1f), radioCuerpo);
     }
 
+    private void ReproducirIdle()
+    {
+        if (audioSource == null || audioClip.Length < 2) return;
 
-
+        if (!audioSource.isPlaying)
+        {
+            int aleatorio = Random.Range(0, 2);
+            audioSource.clip = audioClip[aleatorio];
+            audioSource.Play();
+        }
+    }
+    public void ReproducirRecogerGema(bool gema)
+    {
+        if (gema)
+        {
+            if (audioClip[5] != null)
+                audioSource.PlayOneShot(audioClip[5]);
+        }
+        else
+        {
+            if (audioClip[6] != null)
+                audioSource.PlayOneShot(audioClip[6]);
+        }
+        
+    }
+    public void celebrar()
+    {
+        if (audioClip[7] != null)
+            audioSource.PlayOneShot(audioClip[7]);
+    }
+    public void caer()
+    {
+        if (audioClip[8]!=null)
+        audioSource.PlayOneShot(audioClip[8]);
+    }
 }

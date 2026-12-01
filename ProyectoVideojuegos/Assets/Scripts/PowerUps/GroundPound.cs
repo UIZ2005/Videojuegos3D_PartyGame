@@ -95,6 +95,7 @@ public class GroundPound : PowerUp
             radioImpacto,
             capasImpacto
         );
+        bool hitplayer = false;
 
         foreach (Collider objeto in objetosAfectados)
         {
@@ -106,12 +107,18 @@ public class GroundPound : PowerUp
 
             if (jugadorAfectado == jugador)
                 continue;
+            if (!hitplayer)
+            {
+                jugador.celebrar();
+            }
+            hitplayer = true;
 
             AplicarEfectosJugador(
                 jugadorAfectado,
                 posicionImpacto
             );
         }
+        hitplayer = false;
     }
 
     private void AplicarEfectosJugador(movePlayer jugadorAfectado,Vector3 posicionImpacto)
