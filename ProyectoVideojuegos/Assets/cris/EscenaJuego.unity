@@ -3960,73 +3960,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3644963337105640228, guid: 5a124c935ecb9cb48b6d7af422df6fed, type: 3}
   m_PrefabInstance: {fileID: 140983495}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &145135318
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 145135321}
-  - component: {fileID: 145135320}
-  - component: {fileID: 145135319}
-  m_Layer: 0
-  m_Name: GeneradorDePowerUps
-  m_TagString: Untagged
-  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &145135319
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 145135318}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5dc53cda3df6dc449614178d5d857d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PowerUpSpawner
-  factory: {fileID: 145135320}
-  tipoDePoder: 0
-  alturaSobreFlor: 1.2
-  tiempoEntreSpawns: 3
-  spawnearAlIniciar: 1
---- !u!114 &145135320
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 145135318}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3bc255b2e511654db5e3a092849215b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PowerUpFactory
-  bombaPrefab: {fileID: 4851629230783637945, guid: 2e58ca0ea22947d4a912b0de2211dc1c, type: 3}
-  ganchoPrefab: {fileID: 740028674581779857, guid: c957595bc42d3b54d822ea909e240461, type: 3}
-  impulsoPrefab: {fileID: 3079434365858212907, guid: 3bc2ba44897cdc04ab709aa50c08b86b, type: 3}
-  coloresPrefab: {fileID: 8264521872188902587, guid: ce590c5f932989f46b5f401447ddd22b, type: 3}
-  invisibilidadPrefab: {fileID: 8601272443007576492, guid: 6f7c83503e73a8e499add4134ef24e95, type: 3}
---- !u!4 &145135321
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 145135318}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.64, y: 2.40807, z: 4.5037603}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 179662988}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &147212531
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5178,41 +5111,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1166944046}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &179662987
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 179662988}
-  m_Layer: 0
-  m_Name: Spawns Powerups
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &179662988
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 179662987}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -18.41975, y: 1.42193, z: 13.94624}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 145135321}
-  - {fileID: 2145075871}
-  - {fileID: 429957026}
-  - {fileID: 911828300}
-  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &183238569
 PrefabInstance:
@@ -12267,73 +12165,6 @@ MonoBehaviour:
   distanciaMax: 77.3
   volumenMax: 1
   suavizado: 2
---- !u!1 &429957025
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 429957026}
-  - component: {fileID: 429957028}
-  - component: {fileID: 429957027}
-  m_Layer: 0
-  m_Name: SegundaPlataforma
-  m_TagString: Untagged
-  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &429957026
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 429957025}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 66.89, y: 23.82, z: 10.84}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 179662988}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &429957027
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 429957025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5dc53cda3df6dc449614178d5d857d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PowerUpSpawner
-  factory: {fileID: 429957028}
-  tipoDePoder: 0
-  alturaSobreFlor: 1.2
-  tiempoEntreSpawns: 3
-  spawnearAlIniciar: 1
---- !u!114 &429957028
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 429957025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3bc255b2e511654db5e3a092849215b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PowerUpFactory
-  bombaPrefab: {fileID: 4851629230783637945, guid: 2e58ca0ea22947d4a912b0de2211dc1c, type: 3}
-  ganchoPrefab: {fileID: 740028674581779857, guid: c957595bc42d3b54d822ea909e240461, type: 3}
-  impulsoPrefab: {fileID: 3079434365858212907, guid: 3bc2ba44897cdc04ab709aa50c08b86b, type: 3}
-  coloresPrefab: {fileID: 8264521872188902587, guid: ce590c5f932989f46b5f401447ddd22b, type: 3}
-  invisibilidadPrefab: {fileID: 8601272443007576492, guid: 6f7c83503e73a8e499add4134ef24e95, type: 3}
 --- !u!1001 &430071789
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25155,73 +24986,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7564168993228902443, guid: c075673e6411bd94d83f10fba856f109, type: 3}
   m_PrefabInstance: {fileID: 911647884}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &911828299
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 911828300}
-  - component: {fileID: 911828302}
-  - component: {fileID: 911828301}
-  m_Layer: 0
-  m_Name: SegundaPlataforma2
-  m_TagString: Untagged
-  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &911828300
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 911828299}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 69.04, y: 23.82, z: -10.64}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 179662988}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &911828301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 911828299}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5dc53cda3df6dc449614178d5d857d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PowerUpSpawner
-  factory: {fileID: 911828302}
-  tipoDePoder: 0
-  alturaSobreFlor: 1.2
-  tiempoEntreSpawns: 3
-  spawnearAlIniciar: 1
---- !u!114 &911828302
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 911828299}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3bc255b2e511654db5e3a092849215b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PowerUpFactory
-  bombaPrefab: {fileID: 4851629230783637945, guid: 2e58ca0ea22947d4a912b0de2211dc1c, type: 3}
-  ganchoPrefab: {fileID: 740028674581779857, guid: c957595bc42d3b54d822ea909e240461, type: 3}
-  impulsoPrefab: {fileID: 3079434365858212907, guid: 3bc2ba44897cdc04ab709aa50c08b86b, type: 3}
-  coloresPrefab: {fileID: 8264521872188902587, guid: ce590c5f932989f46b5f401447ddd22b, type: 3}
-  invisibilidadPrefab: {fileID: 8601272443007576492, guid: 6f7c83503e73a8e499add4134ef24e95, type: 3}
 --- !u!1001 &912171389
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -56731,10 +56495,6 @@ MonoBehaviour:
   gestionarCursor: 1
   objetosSonidoActivo: []
   objetosSonidoSilenciado: []
-  fuentesSonidoMenuAdicionales: []
-  fuenteSonidoApertura: {fileID: 127555534}
-  sonidoApertura: {fileID: 8300000, guid: c2391b3a3351f21479b6e991d6ab115c, type: 3}
-  volumenSonidoApertura: 1
   escenaLobby: Lobby
 --- !u!114 &1426993105
 MonoBehaviour:
@@ -84397,73 +84157,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2589822591085992932, guid: 9e34a95021acb6a43b3c07087d9b78ff, type: 3}
   m_PrefabInstance: {fileID: 2138307061}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2145075870
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2145075871}
-  - component: {fileID: 2145075873}
-  - component: {fileID: 2145075872}
-  m_Layer: 0
-  m_Name: GeneradorDePowerUps (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2145075871
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145075870}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 44.07, y: 2.40807, z: -7.61}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 179662988}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2145075872
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145075870}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5dc53cda3df6dc449614178d5d857d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PowerUpSpawner
-  factory: {fileID: 2145075873}
-  tipoDePoder: 0
-  alturaSobreFlor: 1.2
-  tiempoEntreSpawns: 3
-  spawnearAlIniciar: 1
---- !u!114 &2145075873
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145075870}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3bc255b2e511654db5e3a092849215b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PowerUpFactory
-  bombaPrefab: {fileID: 4851629230783637945, guid: 2e58ca0ea22947d4a912b0de2211dc1c, type: 3}
-  ganchoPrefab: {fileID: 740028674581779857, guid: c957595bc42d3b54d822ea909e240461, type: 3}
-  impulsoPrefab: {fileID: 3079434365858212907, guid: 3bc2ba44897cdc04ab709aa50c08b86b, type: 3}
-  coloresPrefab: {fileID: 8264521872188902587, guid: ce590c5f932989f46b5f401447ddd22b, type: 3}
-  invisibilidadPrefab: {fileID: 8601272443007576492, guid: 6f7c83503e73a8e499add4134ef24e95, type: 3}
 --- !u!1 &19896937492521174
 GameObject:
   m_ObjectHideFlags: 0
@@ -99511,7 +99204,6 @@ SceneRoots:
   - {fileID: 1707340561}
   - {fileID: 435212657}
   - {fileID: 147212531}
-  - {fileID: 179662988}
   - {fileID: 105751311}
   - {fileID: 683962910}
   - {fileID: 1281642354}
