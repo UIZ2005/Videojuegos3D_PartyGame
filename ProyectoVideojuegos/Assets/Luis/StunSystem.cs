@@ -16,9 +16,12 @@ public class StunSystem : MonoBehaviour
 
     public void AplicarStun(float duracion)
     {
+        if (estaStuneado) return;
+
         estaStuneado = true;
         tiempoStun = duracion;
 
+        jugador.anim.SetBool("stun", true);
         jugador.activarquieto();
     }
 
@@ -40,6 +43,7 @@ public class StunSystem : MonoBehaviour
         estaStuneado = false;
         tiempoStun = 0f;
 
+        jugador.anim.SetBool("stun", false);
         jugador.desactivarquieto();
     }
 }

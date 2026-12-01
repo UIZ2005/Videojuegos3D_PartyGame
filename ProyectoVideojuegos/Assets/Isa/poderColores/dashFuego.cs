@@ -12,7 +12,7 @@ public class dashFuego : PoderElemental
     [SerializeField] private float radioGolpe = 1.2f;
     [SerializeField] private float fuerzaEmpuje = 14f;
     [SerializeField] private float fuerzaArriba = 4f;
-    [SerializeField] private float tiempoAturdido = 0.6f;
+    [SerializeField] private float tiempoAturdido = 1.5f;
     [SerializeField] private LayerMask capasGolpe;       
 
     [Header("Efectos")]
@@ -88,6 +88,7 @@ public class dashFuego : PoderElemental
                     diamante.soltardiamante();
 
                 victima.RecibirEmpuje(fuerza, tiempoAturdido);
+                victima.GetComponent<StunSystem>().AplicarStun(tiempoAturdido);
             }
             else
             {

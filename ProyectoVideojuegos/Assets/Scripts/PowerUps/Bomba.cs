@@ -8,6 +8,7 @@ public class Bomba : PowerUp
     [SerializeField] float radioExplosion;
     [SerializeField] LayerMask capasExplosion;
     [SerializeField] float escalaPequena = 0.5f; 
+    [SerializeField] float TiempoStun = 2f; 
 
     private Rigidbody rb;
     private Collider col;
@@ -102,6 +103,11 @@ public class Bomba : PowerUp
                 {
                     if (item.CompareTag("Player") && item.gameObject.GetComponent<movePlayer>().condiamante)
                         diamante.soltardiamante();
+                }
+
+                if (item.CompareTag("Player"))
+                {
+                    item.gameObject.GetComponent<StunSystem>().AplicarStun(TiempoStun);
                 }
 
                 rigidColisionado.AddExplosionForce(

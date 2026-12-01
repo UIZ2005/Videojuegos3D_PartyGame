@@ -119,6 +119,8 @@ public class GroundPound : PowerUp
         Rigidbody rbJugador =
             jugadorAfectado.GetComponent<Rigidbody>();
 
+        StunSystem stun = jugadorAfectado.GetComponent<StunSystem>();
+
         if (rbJugador != null)
         {
             Vector3 direccionEmpuje =
@@ -137,11 +139,8 @@ public class GroundPound : PowerUp
         }
 
         // Aturdir
-        jugadorAfectado.activarquieto();
+        stun.AplicarStun(tiempoAturdimiento);
 
-        StartCoroutine(
-            QuitarAturdimiento(jugadorAfectado)
-        );
 
         // SOLTAR DIAMANTE
         if (jugadorAfectado.condiamante)
@@ -155,18 +154,6 @@ public class GroundPound : PowerUp
             }
         }
     }
-
-    private IEnumerator QuitarAturdimiento(movePlayer jugadorAfectado)
-    {
-        yield return new WaitForSeconds(tiempoAturdimiento);
-
-        if (jugadorAfectado != null)
-        {
-            jugadorAfectado.desactivarquieto();
-           
-        }
-    }
-
     private IEnumerator jumpPund()
     {
         Rigidbody pjRb = jugador.GetComponent<Rigidbody>();

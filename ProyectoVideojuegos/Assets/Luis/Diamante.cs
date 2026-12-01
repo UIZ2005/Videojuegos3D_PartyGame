@@ -86,6 +86,8 @@ public class Diamante : MonoBehaviour
 
     private void ActualizarObjetivosSoltada()
     {
+        jugadores = FindObjectsByType<movePlayer>(FindObjectsSortMode.None);
+
         foreach (movePlayer jugador in jugadores)
         {
             if (jugador == null)

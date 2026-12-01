@@ -29,6 +29,7 @@ public class movePlayer : MonoBehaviour
 
     [Header("viento (Player 3)")]
     private bool segundoSalto = true;
+    public GameObject tornado;
 
     [Header("Rayo (Player 4)")]
     public float rayoDashForce = 80f;
@@ -132,6 +133,7 @@ public class movePlayer : MonoBehaviour
             case 3:
                 if (segundoSalto)
                 {
+                    StartCoroutine(activartornado());
                     rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
                     segundoSalto = false;
                 }
@@ -142,6 +144,13 @@ public class movePlayer : MonoBehaviour
                 break;
         }
         StartCoroutine(CooldownAttack());
+    }
+
+    IEnumerator activartornado()
+    {
+        tornado.SetActive(true);
+        yield return new WaitForSeconds(1.2f);
+        tornado.SetActive(false);
     }
 
     IEnumerator CooldownAttack()
