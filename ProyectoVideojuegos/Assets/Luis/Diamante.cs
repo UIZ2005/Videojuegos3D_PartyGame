@@ -50,7 +50,8 @@ public class Diamante : MonoBehaviour
         rb.isKinematic = true;
 
         Transform agarreDiamante = jugador.diamante;
-
+        jugadores = FindObjectsByType<movePlayer>(FindObjectsSortMode.None);
+        jugadores = FindObjectsByType<movePlayer>(FindObjectsSortMode.None);
         jugador.speed -= relentizacion;
         jugador.condiamante = true;
         jugador.ReproducirRecogerGema(true);
@@ -87,7 +88,7 @@ public class Diamante : MonoBehaviour
 
     private void ActualizarObjetivosSoltada()
     {
-        jugadores = FindObjectsByType<movePlayer>(FindObjectsSortMode.None);
+       
 
         foreach (movePlayer jugador in jugadores)
         {

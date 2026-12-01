@@ -146,8 +146,7 @@ public class movePlayer : MonoBehaviour
         if (quieto || haciendoGroundPound || haciendoDash) return;
 
         // Reproduce el sonido de ataque general solo si no es Player 4 (o si Player 4 aún no tiene su clip propio)
-        if ((numplayer != 4 || sonidoDashRayo == null) &&
-            audioSource != null && audioClip != null && audioClip.Length > 3 && audioClip[3] != null)
+        if (audioClip[3] != null)
         {
             audioSource.PlayOneShot(audioClip[3]);
         }
@@ -329,7 +328,7 @@ public class movePlayer : MonoBehaviour
         if (poderSostenido != null)
         {
             Vector3 direccionUso = (transform.forward * fuerzaUsoHaciaAdelante) + (Vector3.up * fuerzaUsoHaciaArriba);
-            if (audioSource != null && audioClip != null && audioClip.Length > 4 && audioClip[4] != null)
+            if (audioClip[4] != null)
                 audioSource.PlayOneShot(audioClip[4]);
             poderSostenido.Usar(direccionUso);
 
@@ -662,13 +661,13 @@ public class movePlayer : MonoBehaviour
 
     public void celebrar()
     {
-        if (audioSource != null && audioClip != null && audioClip.Length > 7 && audioClip[7] != null)
+        if (audioClip[7] != null)
             audioSource.PlayOneShot(audioClip[7]);
     }
 
     public void caer()
     {
-        if (audioSource != null && audioClip != null && audioClip.Length > 8 && audioClip[8] != null)
+        if (audioClip[8] != null)
             audioSource.PlayOneShot(audioClip[8]);
     }
 }
