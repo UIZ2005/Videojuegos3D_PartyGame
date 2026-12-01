@@ -19,6 +19,11 @@ public class movePlayer : MonoBehaviour
     private bool haciendoDash = false;
     private bool dashDisponible = true;
 
+    [Header("Sonido Pasos")]
+    public AudioClip sonidoPasos;
+    [Range(0f, 1f)] public float volumenPasos = 1f;
+    private AudioSource pasosAudioSource;
+
     [Header("Cooldown Ataque")]
     public float attackCooldown = 3f;
     private bool ataqueDisponible = true;
@@ -98,6 +103,17 @@ public class movePlayer : MonoBehaviour
     public void Awake()
     {
         audioSource = GetComponent<AudioSource>();
+
+        pasosAudioSource = gameObject.AddComponent<AudioSource>();
+        pasosAudioSource.loop = true;
+        pasosAudioSource.playOnAwake = false;
+        if (audioSource != null)
+        {
+            pasosAudioSource.spatialBlend = audioSource.spatialBlend;
+            pasosAudioSource.minDistance = audioSource.minDistance;
+            pasosAudioSource.maxDistance = audioSource.maxDistance;
+        }
+
         rb = GetComponent<Rigidbody>();
         rb.constraints |= RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
         Cursor.lockState = CursorLockMode.Locked;
@@ -379,6 +395,37 @@ public class movePlayer : MonoBehaviour
         {
             anim.SetBool("jump", true);
         }
+
+        ActualizarSonidoPasos();
+    }
+
+    private void ActualizarSonidoPasos()
+    {
+        if (pasosAudioSource == null || sonidoPasos == null) return;
+
+        bool estaCaminando = estaPiso
+            && moveInput.sqrMagnitude > 0.01f
+            && !quieto
+            && !haciendoDash
+            && !haciendoGroundPound
+            && !bloqueadoPorPoder
+            && !empujado;
+
+        if (estaCaminando)
+        {
+            if (pasosAudioSource.clip != sonidoPasos)
+                pasosAudioSource.clip = sonidoPasos;
+
+            pasosAudioSource.volume = volumenPasos;
+
+            if (!pasosAudioSource.isPlaying)
+                pasosAudioSource.Play();
+        }
+        else
+        {
+            if (pasosAudioSource.isPlaying)
+                pasosAudioSource.Stop();
+        }
     }
 
     private void TerminarGroundPound()
@@ -483,6 +530,8 @@ public class movePlayer : MonoBehaviour
         quieto = true;
         moveInput = Vector2.zero;
         rb.linearVelocity = Vector3.zero;
+        if (pasosAudioSource != null && pasosAudioSource.isPlaying)
+            pasosAudioSource.Stop();
     }
 
     public void desactivarquieto()

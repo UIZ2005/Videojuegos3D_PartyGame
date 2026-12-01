@@ -3858,9 +3858,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpSpawner
   factory: {fileID: 145135320}
-  radioDeGeneracion: 3
+  tipoDePoder: 0
+  alturaSobreFlor: 1.2
   tiempoEntreSpawns: 3
-  poderesPermitidos: 00000000010000000200000003000000
+  spawnearAlIniciar: 1
 --- !u!114 &145135320
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12179,9 +12180,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpSpawner
   factory: {fileID: 429957028}
-  radioDeGeneracion: 3
+  tipoDePoder: 0
+  alturaSobreFlor: 1.2
   tiempoEntreSpawns: 3
-  poderesPermitidos: 0100000002000000
+  spawnearAlIniciar: 1
 --- !u!114 &429957028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19233,6 +19235,83 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7564168993228902443, guid: c075673e6411bd94d83f10fba856f109, type: 3}
   m_PrefabInstance: {fileID: 698439403}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &699362105
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1625576138107041298, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625576138107041298, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.41272
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625576138107041298, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 25.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625576138107041298, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625576138107041298, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625576138107041298, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625576138107041298, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625576138107041298, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625576138107041298, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625576138107041298, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1668624517491974928, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 32.623
+      objectReference: {fileID: 0}
+    - target: {fileID: 3748673874847578840, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 62.564
+      objectReference: {fileID: 0}
+    - target: {fileID: 3748673874847578840, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 22.155
+      objectReference: {fileID: 0}
+    - target: {fileID: 3748673874847578840, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -9.374
+      objectReference: {fileID: 0}
+    - target: {fileID: 5031846555709765928, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_Name
+      value: spawnpowerup
+      objectReference: {fileID: 0}
+    - target: {fileID: 7264994999870335744, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 21.519
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 12b2c9bfd2803664d9362b316e39175d, type: 3}
 --- !u!1001 &700184955
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24977,9 +25056,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpSpawner
   factory: {fileID: 911828302}
-  radioDeGeneracion: 3
+  tipoDePoder: 0
+  alturaSobreFlor: 1.2
   tiempoEntreSpawns: 3
-  poderesPermitidos: 0100000003000000
+  spawnearAlIniciar: 1
 --- !u!114 &911828302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84177,9 +84257,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpSpawner
   factory: {fileID: 2145075873}
-  radioDeGeneracion: 3
+  tipoDePoder: 0
+  alturaSobreFlor: 1.2
   tiempoEntreSpawns: 3
-  poderesPermitidos: 00000000010000000200000003000000
+  spawnearAlIniciar: 1
 --- !u!114 &2145075873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99254,3 +99335,4 @@ SceneRoots:
   - {fileID: 102523157}
   - {fileID: 979446357}
   - {fileID: 1426993108}
+  - {fileID: 699362105}

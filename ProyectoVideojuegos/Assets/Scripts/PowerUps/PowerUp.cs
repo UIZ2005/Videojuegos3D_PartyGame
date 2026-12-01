@@ -5,22 +5,33 @@ public abstract class PowerUp : MonoBehaviour
     [SerializeField] protected string nombrePoder;
 
     [Header("Animación de Aparición")]
-    public float duracionAnimacion = 2f;
-    
+    public float duracionAnimacion = 0.5f;
     protected bool apareciendo = true;
-    protected Vector3 escalaFinal;  // Guardará la escala exacta del prefab
-
+    protected Vector3 escalaFinal;
     private float tiempoActual = 0f;
+
+    [Header("Animación Flotar y Rotar")]
+    public float velocidadRotacion = 60f;
+    public float velocidadFlotacion = 2.5f;
+    public float amplitudFlotacion = 0.15f;
+
+    private Vector3 posicionBase;
+    private Rigidbody rbBase;
 
     protected virtual void Start()
     {
-        // Guardamos la escala actual que tenga el objeto (su tamaño final)
         escalaFinal = transform.localScale;
-        
-        // Lo hacemos invisible (escala 0) para que empiece a crecer
         transform.localScale = Vector3.zero;
         apareciendo = true;
         tiempoActual = 0f;
+
+        posicionBase = transform.position;
+
+        rbBase = GetComponent<Rigidbody>();
+        if (rbBase != null)
+        {
+            rbBase.isKinematic = true;
+        }
     }
 
     protected virtual void Update()
@@ -28,22 +39,24 @@ public abstract class PowerUp : MonoBehaviour
         if (apareciendo)
         {
             tiempoActual += Time.deltaTime;
-            
-            // Calculamos el progreso del 0 al 1
             float progreso = tiempoActual / duracionAnimacion;
-            
-            // Hacemos que el crecimiento sea suave (empieza rápido y frena al final)
             float progresoSuave = Mathf.SmoothStep(0f, 1f, progreso);
-            
-            // Interpolar de 0 a su escala final original
+
             transform.localScale = Vector3.Lerp(Vector3.zero, escalaFinal, progresoSuave);
 
-            // Si ya llegó al 100%, detenemos la animación
             if (progreso >= 1f)
             {
                 transform.localScale = escalaFinal;
                 apareciendo = false;
             }
+        }
+
+        if (PuedeSerRecogido())
+        {
+            transform.Rotate(Vector3.up, velocidadRotacion * Time.deltaTime, Space.World);
+
+            float desplazamientoY = Mathf.Sin(Time.time * velocidadFlotacion) * amplitudFlotacion;
+            transform.position = posicionBase + new Vector3(0f, desplazamientoY, 0f);
         }
     }
 
@@ -52,7 +65,6 @@ public abstract class PowerUp : MonoBehaviour
         return nombrePoder;
     }
 
-    // Métodos obligatorios para los hijos
     public abstract bool PuedeSerRecogido();
     public abstract void SerRecogido(Transform puntoAgarre);
     public abstract void Usar(Vector3 direccionUso);
