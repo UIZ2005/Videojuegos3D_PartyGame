@@ -53,6 +53,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: f64963d590a771a41a0cb6478e08460e, type: 3}
     - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: f64963d590a771a41a0cb6478e08460e, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       propertyPath: 'audioClip.Array.data[2]'
       value: 
       objectReference: {fileID: 8300000, guid: 4c977094d9fb91d4c9b014e6210489bb, type: 3}
