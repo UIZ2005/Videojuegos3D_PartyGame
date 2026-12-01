@@ -53,6 +53,13 @@ public class movePlayer : MonoBehaviour
     public LayerMask piso;
     public bool estaPiso;
 
+    [Header("Paredes (evitar pegarse o trepar)")]
+    public float maxPendiente = 50f;
+    public float radioCuerpo = 0.4f;
+    public float alturaCuerpo = 1.2f;
+    public float distanciaPared = 0.15f;
+    public LayerMask capasParedes;
+
     [Header("Coyote Time")]
     public float coyoteTime = 0.15f;
     private float coyoteTimeCounter;
@@ -349,6 +356,7 @@ public class movePlayer : MonoBehaviour
 
         Vector3 movimiento = direccionDerecha * moveInput.x + direccionAdelante * moveInput.y;
         movimiento = Vector3.ClampMagnitude(movimiento, 1f);
+        movimiento = AjustarContraPared(movimiento);
 
         Vector3 velocidad = rb.linearVelocity;
         velocidad.x = movimiento.x * speed;
@@ -479,4 +487,44 @@ public class movePlayer : MonoBehaviour
         empujado = false;
         rutinaEmpuje = null;
     }
+
+    private Vector3 AjustarContraPared(Vector3 movimiento)
+    {
+        if (movimiento.sqrMagnitude < 0.001f || puntoPiso == null) return movimiento;
+
+        float radio = radioCuerpo * 0.95f;
+        Vector3 pies = puntoPiso.position;
+        Vector3 p1 = pies + Vector3.up * (radio + 0.1f);
+        Vector3 p2 = pies + Vector3.up * Mathf.Max(alturaCuerpo - radio, radio + 0.1f);
+
+        if (Physics.CapsuleCast(p1, p2, radio, movimiento.normalized, out RaycastHit hit,
+                                distanciaPared, capasParedes, QueryTriggerInteraction.Ignore))
+        {
+            if (Vector3.Angle(hit.normal, Vector3.up) > maxPendiente)
+            {
+                Vector3 normalPared = hit.normal;
+                normalPared.y = 0f;
+                if (normalPared.sqrMagnitude > 0.0001f)
+                {
+                    normalPared.Normalize();
+                    float haciaPared = Vector3.Dot(movimiento, normalPared);
+                    if (haciaPared < 0f)
+                        movimiento -= normalPared * haciaPared;
+                }
+            }
+        }
+        return movimiento;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (puntoPiso == null) return;
+        Gizmos.color = Color.cyan;
+        Vector3 pies = puntoPiso.position;
+        Gizmos.DrawWireSphere(pies + Vector3.up * (radioCuerpo + 0.1f), radioCuerpo);
+        Gizmos.DrawWireSphere(pies + Vector3.up * Mathf.Max(alturaCuerpo - radioCuerpo, radioCuerpo + 0.1f), radioCuerpo);
+    }
+
+
+
 }
