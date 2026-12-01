@@ -56,6 +56,42 @@ PrefabInstance:
       propertyPath: particulasRayoPrefab
       value: 
       objectReference: {fileID: 3689363767738395115, guid: d573a44011874d64ebb217a630e013da, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 72fa6bcd365c7df4eb4705d98ebabe5e, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 283ff498c93aaaf4d80f6f99cc44428c, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 6c710f06f5e874d469ce6911caa6c188, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[3]'
+      value: 
+      objectReference: {fileID: 8300000, guid: fd19d1d5d36c4df49b7100f1143a73d5, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[4]'
+      value: 
+      objectReference: {fileID: 8300000, guid: b9ebe183983071847a5ba3ba3de02719, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[5]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 7429447c4542520468ece32f20d074a3, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[6]'
+      value: 
+      objectReference: {fileID: 8300000, guid: ab3bcbb1164dda941927259fc399893f, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[7]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 46185cf2ec40f6e4792400cbdacfe25c, type: 3}
+    - target: {fileID: 357334282089606786, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: 'audioClip.Array.data[8]'
+      value: 
+      objectReference: {fileID: 8300000, guid: dbd1917e117686846923bd82172b7a4a, type: 3}
     - target: {fileID: 588270259477849100, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       propertyPath: m_text
       value: "Lleva el diamante al \npunto de extraccion"
@@ -104,6 +140,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5038069900804788535, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 85ae6d71bc8468449908de86d697c66e, type: 3}
     - target: {fileID: 6852259481946134854, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.912859
@@ -166,6 +206,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1583276609440901, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       insertIndex: -1
       addedObject: {fileID: -4455140622149862436}
+    - targetCorrespondingSourceObject: {fileID: 1583276609440901, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -8616670472714304104}
   m_SourcePrefab: {fileID: 100100000, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
 --- !u!4 &1085381718487622692 stripped
 Transform:
@@ -200,6 +243,103 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d93b8b164e79bd545b9b8f985024426e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::transform_ObjectDistance
+--- !u!82 &-8616670472714304104
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2244001783083291866}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.8
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!95 &3553078019522882569 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 3345829151781041238, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
