@@ -22,7 +22,8 @@ public class dashFuego : PoderElemental
     [SerializeField] private GameObject particulasFuegoPrefab; // llamas sobre el atacante durante el dash
     [SerializeField] private GameObject impactoFuegoPrefab;    // explosioncita donde golpea
     [SerializeField] private GameObject quemaduraPrefab;       // llamas que se quedan en lo golpeado
-    [SerializeField] private float tiempoQuemaduraObjetos = 2f; // cuánto arden los objetos (los jugadores arden lo que dura el aturdimiento)
+    [SerializeField] private float tiempoQuemaduraObjetos = 2f;   // cuánto arden los objetos
+    [SerializeField] private float tiempoQuemaduraJugadores = 2.5f; // cuánto arden los jugadores (mínimo lo que dura el aturdimiento)
     [Tooltip("Si está marcado, el fuego crece o se encoge según el tamaño de lo golpeado")]
     [SerializeField] private bool quemaduraSegunTamano = true;
     [Tooltip("Tamaño (radio aproximado) de un objeto que arde con el prefab a tamaño normal; 0.6 ? un jugador")]
@@ -31,7 +32,9 @@ public class dashFuego : PoderElemental
 
     [Header("Sonido (Audio Source 2D en la skin de fuego)")]
     [SerializeField] private AudioSource fuenteAudio;
-    [SerializeField] private AudioClip sonidoDash;
+    [SerializeField] private AudioClip sonidoDash; 
+    [SerializeField] private AudioClip vozDash;
+
     [SerializeField] private AudioClip sonidoImpacto;
 
     [Header("Transformación")]
@@ -60,8 +63,9 @@ public class dashFuego : PoderElemental
         jugador.BloquearMovimiento(true);
         jugador.AnimacionTrigger("dash");
 
-        if (fuenteAudio != null && sonidoDash != null)
+        if (fuenteAudio != null && sonidoDash != null && vozDash != null)
             fuenteAudio.PlayOneShot(sonidoDash);
+            fuenteAudio.PlayOneShot(vozDash);
 
         if (particulasFuegoPrefab != null)
             llamas = Instantiate(particulasFuegoPrefab, jugador.transform.position,
@@ -129,7 +133,7 @@ public class dashFuego : PoderElemental
                 if (victima.TryGetComponent(out StunSystem stun))
                     stun.AplicarStun(tiempoAturdido);
 
-                tiempoQuemadura = tiempoAturdido;
+                tiempoQuemadura = Mathf.Max(tiempoQuemaduraJugadores, tiempoAturdido);
             }
             else if (otro != null && !otro.isKinematic)
             {
