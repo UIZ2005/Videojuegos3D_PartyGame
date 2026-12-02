@@ -1,29 +1,23 @@
 using UnityEngine;
 
-// Hace que una flor/hoja-plataforma reaccione cuando un jugador cae encima:
-// se hunde y rebota como un resorte, se inclina hacia donde cayó, se mece con el viento,
-// brilla al recibir el golpe y suelta polen.
-// Va en el objeto que tiene el COLLIDER de la flor. El modelo que se anima es "visual".
+
 public class FlorRebote : MonoBehaviour
 {
-    [Header("Partes")]
-    [Tooltip("El modelo de la flor (hijo). Se anima este, no el collider. Si queda vacío se anima este mismo objeto.")]
+    
     [SerializeField] private Transform visual;
 
     [Header("Rebote (resorte)")]
-    [SerializeField] private float rigidez = 120f;          // más alto = rebota más rápido
-    [SerializeField] private float amortiguacion = 7f;      // más alto = deja de rebotar antes
-    [SerializeField] private float fuerzaAplaste = 0.45f;   // cuánto se hunde según la velocidad de caída
-    [SerializeField] private float aplasteMax = 0.3f;       // máximo que se aplasta (0.3 = 30%)
-    [SerializeField] private float hundimientoConPeso = 0.06f; // cuánto se queda hundida con alguien encima
+    [SerializeField] private float rigidez = 120f;          
+    [SerializeField] private float amortiguacion = 7f;      
+    [SerializeField] private float fuerzaAplaste = 0.45f;  
+    [SerializeField] private float aplasteMax = 0.3f;      
+    [SerializeField] private float hundimientoConPeso = 0.06f; 
 
     [Header("Inclinación hacia donde cae el jugador")]
-    [SerializeField] private float fuerzaInclinacion = 4f;  // grados por cada m/s de caída
+    [SerializeField] private float fuerzaInclinacion = 4f;  
     [SerializeField] private float inclinacionMax = 15f;
 
-    [Header("Impulso al jugador (opcional)")]
-    [Tooltip("0 = no lo impulsa. Prueba 3 a 5 para que la flor lo lance un poco hacia arriba.")]
-    [SerializeField] private float impulsoJugador = 0f;
+   
 
     [Header("Vaivén con el viento")]
     [SerializeField] private float vaivenGrados = 2f;
@@ -32,18 +26,17 @@ public class FlorRebote : MonoBehaviour
     public enum ModoBrillo { Ninguno, DestelloIntensidad, ColorConPulso }
 
     [Header("Brillo")]
-    [Tooltip("DestelloIntensidad: usa el brillo y el parpadeo de TU shader y solo lo sube un momento al caer.\n" +
-             "ColorConPulso: el script controla el color y el parpadeo (para materiales URP normales con Emission).")]
+    
     [SerializeField] private ModoBrillo modoBrillo = ModoBrillo.DestelloIntensidad;
 
-    [Tooltip("Modo DestelloIntensidad: nombre de la propiedad de intensidad del shader")]
+    
     [SerializeField] private string propiedadIntensidad = "_GlowStrength";
-    [Tooltip("Cuánto se multiplica el brillo en el momento del golpe (3 = el triple)")]
+   
     [SerializeField] private float multiplicadorGolpe = 3f;
-    [Tooltip("Qué tan rápido vuelve al brillo normal después del golpe (más alto = más rápido)")]
+  
     [SerializeField] private float velocidadApagado = 2f;
 
-    [Tooltip("Modo ColorConPulso: nombre de la propiedad de color de brillo")]
+   
     [SerializeField] private string propiedadColor = "_EmissionColor";
     [ColorUsage(false, true)]
     [SerializeField] private Color colorBrillo = new Color(0.4f, 0.9f, 1f);
@@ -52,10 +45,15 @@ public class FlorRebote : MonoBehaviour
     [SerializeField] private float pulsoVelocidad = 1.5f;
 
     [Header("Efectos al caer")]
-    [SerializeField] private ParticleSystem particulasPolen; // hijo, con Play On Awake desmarcado
+   
     [SerializeField] private AudioSource fuenteAudio;
     [SerializeField] private AudioClip sonidoRebote;
-    [SerializeField] private float velocidadMinima = 1.5f;  // caídas más suaves no disparan polen/sonido/brillo
+   
+    [SerializeField] private float velocidadMinima = 0.3f;
+ 
+    [SerializeField, Range(0f, 1f)] private float volumenMinimo = 0.6f;
+ 
+    [SerializeField] private float tiempoEntreEfectos = 0.15f;
 
     private Vector3 escalaBase;
     private Quaternion rotacionBase;
@@ -64,6 +62,7 @@ public class FlorRebote : MonoBehaviour
     private float destello;
     private float fase;
     private float ultimoContacto = -1f;
+    private float ultimoEfecto = -10f;
 
     private Renderer[] renders;
     private MaterialPropertyBlock mpb;
@@ -71,8 +70,11 @@ public class FlorRebote : MonoBehaviour
     private int idIntensidad;
     private float[] intensidadBase;
 
-    [Header("Depuración")]
-    [SerializeField] private bool mostrarMensajes = false;
+  
+    [SerializeField] private float anguloMaxEncima = 60f;
+
+  
+   
 
     void Awake()
     {
@@ -96,10 +98,9 @@ public class FlorRebote : MonoBehaviour
 
     void OnCollisionEnter(Collision col)
     {
-        if (mostrarMensajes)
-            Debug.Log($"[FlorRebote] {name} tocó a {col.gameObject.name} (vel {col.relativeVelocity.y:0.0})");
+        
 
-        if (!EsJugadorEncima(col, out Vector3 punto, out Collider miCollider)) return;
+        if (!EsJugadorEncima(col, true, out Vector3 punto, out Collider miCollider)) return;
 
         float velocidad = Mathf.Abs(col.relativeVelocity.y);
 
@@ -115,55 +116,61 @@ public class FlorRebote : MonoBehaviour
         Vector2 lado = Vector2.ClampMagnitude(new Vector2(local.z, -local.x) / radio, 1f);
         velInclinacion += lado * velocidad * fuerzaInclinacion * 10f;
 
-        if (mostrarMensajes)
-            Debug.Log($"[FlorRebote] Caída a {velocidad:0.0} m/s " +
-                      (velocidad >= velocidadMinima ? "→ efectos ✔" : $"→ muy suave (mínimo {velocidadMinima})"));
+       
 
-        if (velocidad >= velocidadMinima)
+        if (velocidad >= velocidadMinima && Time.time - ultimoEfecto >= tiempoEntreEfectos)
         {
+            ultimoEfecto = Time.time;
             destello = 1f;
 
-            if (particulasPolen != null)
-            {
-                particulasPolen.transform.position = punto;
-                particulasPolen.Play();
-            }
+            
 
             if (fuenteAudio != null && sonidoRebote != null)
             {
                 fuenteAudio.pitch = Random.Range(0.9f, 1.15f);
-                fuenteAudio.PlayOneShot(sonidoRebote, Mathf.Clamp01(velocidad / 8f));
+                float volumen = Mathf.Lerp(volumenMinimo, 1f, Mathf.Clamp01(velocidad / 8f));
+                fuenteAudio.PlayOneShot(sonidoRebote, volumen);
             }
 
-            if (impulsoJugador > 0f)
-            {
-                Vector3 v = col.rigidbody.linearVelocity;
-                v.y = Mathf.Max(v.y, impulsoJugador);
-                col.rigidbody.linearVelocity = v;
-            }
+           
         }
     }
 
     void OnCollisionStay(Collision col)
     {
-        if (EsJugadorEncima(col, out _, out _))
+        if (EsJugadorEncima(col, false, out _, out _))
             ultimoContacto = Time.time;
     }
 
-    // ¿Es un jugador y está tocando la parte de arriba de la flor?
-    private bool EsJugadorEncima(Collision col, out Vector3 punto, out Collider miCollider)
+   
+    private bool EsJugadorEncima(Collision col, bool registrar, out Vector3 punto, out Collider miCollider)
     {
         punto = Vector3.zero;
         miCollider = null;
         if (col.rigidbody == null || !col.rigidbody.TryGetComponent(out movePlayer _)) return false;
-        if (col.contactCount == 0) return false;
 
-        ContactPoint contacto = col.GetContact(0);
-        miCollider = contacto.thisCollider;
-        punto = contacto.point;
+        Vector3 centroJugador = col.collider.bounds.center;
+        float minimoArriba = Mathf.Cos(anguloMaxEncima * Mathf.Deg2Rad);
 
-        // Solo cuenta si toca de la mitad para arriba (no si choca de lado o por debajo)
-        return punto.y >= miCollider.bounds.center.y;
+        for (int i = 0; i < col.contactCount; i++)
+        {
+            ContactPoint c = col.GetContact(i);
+
+            
+            Vector3 n = c.normal;
+            if (Vector3.Dot(n, centroJugador - c.point) < 0f) n = -n;
+
+            if (n.y >= minimoArriba)
+            {
+                punto = c.point;
+                miCollider = c.thisCollider;
+                return true;
+            }
+        }
+
+        
+
+        return false;
     }
 
     void Update()
@@ -195,7 +202,7 @@ public class FlorRebote : MonoBehaviour
 
         if (modoBrillo == ModoBrillo.DestelloIntensidad)
         {
-            // Solo multiplica la intensidad de TU shader un momento; su color y parpadeo no se tocan
+            
             float factor = 1f + destello * (multiplicadorGolpe - 1f);
             for (int i = 0; i < renders.Length; i++)
             {
