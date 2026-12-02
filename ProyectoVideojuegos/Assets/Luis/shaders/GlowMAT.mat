@@ -38,13 +38,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _GlowStrength: 2.12
-    - _PulseSpeed: 2.88
+    - _GlowStrength: 3.22
+    - _PulseSpeed: 1.02
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _EmissionColor: {r: 4.9245768, g: 4.9245768, b: 4.9245768, a: 1}
-    - _NeonColor: {r: 0.3429334, g: 0.5832011, b: 0.735849, a: 1}
+    - _EmissionColor: {r: 0, g: 0.43213353, b: 6.574697, a: 1}
+    - _NeonColor: {r: 0.30277678, g: 0.6255586, b: 0.7924528, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &6772117376710005165

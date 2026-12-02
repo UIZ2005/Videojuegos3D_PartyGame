@@ -1,45 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &7904464769343513976
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3849520869028392405}
-  - component: {fileID: 5677064333296350186}
-  m_Layer: 0
-  m_Name: AudiioListener
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3849520869028392405
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7904464769343513976}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.3, y: -0.55382, z: -1}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5406061049016233461}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!81 &5677064333296350186
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7904464769343513976}
-  m_Enabled: 1
 --- !u!1001 &1449651449347945651
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -274,10 +234,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4032213cc1d83854d9a62c8923bbb31c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 6852259481946134854, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3849520869028392405}
+    m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1583276609440901, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       insertIndex: -1
@@ -419,11 +376,6 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 6209169516335884069, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
   m_PrefabInstance: {fileID: 1449651449347945651}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &5406061049016233461 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6852259481946134854, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
-  m_PrefabInstance: {fileID: 1449651449347945651}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5873130695629779651 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5016938586008127088, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
@@ -446,8 +398,8 @@ MonoBehaviour:
   fuerzaDash: 20
   duracionDash: 0.35
   radioGolpe: 1.2
-  fuerzaEmpuje: 14
-  fuerzaArriba: 4
+  fuerzaEmpuje: 10
+  fuerzaArriba: 2
   tiempoAturdido: 0.6
   capasGolpe:
     serializedVersion: 2
@@ -459,10 +411,12 @@ MonoBehaviour:
   impactoFuegoPrefab: {fileID: 8960232075652351181, guid: 0f3761ae5cee9d9439e33cb19200b6f7, type: 3}
   quemaduraPrefab: {fileID: 4415005698118997096, guid: 1f43e9015f0be4948ae732ce7d326357, type: 3}
   tiempoQuemaduraObjetos: 2.5
+  tiempoQuemaduraJugadores: 2.5
   quemaduraSegunTamano: 1
   radioReferencia: 0.6
-  escalaQuemaduraMinMax: {x: 0.6, y: 3}
+  escalaQuemaduraMinMax: {x: 0.6, y: 1.3}
   fuenteAudio: {fileID: 8899926420173900049}
   sonidoDash: {fileID: 8300000, guid: 43deed2491b113e4495ac9b8133cd6db, type: 3}
+  vozDash: {fileID: 8300000, guid: 2c5b0a2cb23617643ab552dcd9d462da, type: 3}
   sonidoImpacto: {fileID: 8300000, guid: 9ec961dac6559ac46abc0a69132f693a, type: 3}
   ocultarPersonaje: 1
