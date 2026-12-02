@@ -10,10 +10,10 @@ public class PlayerWin : MonoBehaviour
     private Animator anim;
     private AudioSource audioSource;
     public AudioClip audioClip;
+    public GameObject[] Cameras;
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
-        
     }
 
     // Update is called once per frame
@@ -22,6 +22,8 @@ public class PlayerWin : MonoBehaviour
         players = FindObjectsByType<movePlayer>(FindObjectsSortMode.None);
         if (other.CompareTag("Player"))
         {
+            Cameras[0].SetActive(true);
+            Cameras[1].SetActive(false);
             if (other.GetComponent<movePlayer>().condiamante)
             {
                 skins[other.GetComponent<movePlayer>().numplayer].SetActive(true);

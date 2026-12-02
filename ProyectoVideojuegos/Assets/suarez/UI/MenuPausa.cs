@@ -272,4 +272,12 @@ public class MenuPausa : MonoBehaviour
         Time.timeScale = 1f;
         AudioListener.pause = false;
     }
+    public void Salir()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false; // en el editor, detiene el Play
+#else
+        Application.Quit();                              // en el juego compilado, cierra el juego
+#endif
+    }
 }
