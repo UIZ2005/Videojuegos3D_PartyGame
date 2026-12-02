@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -27,6 +28,10 @@ public class movePlayer : MonoBehaviour
     [Header("Cooldown Ataque")]
     public float attackCooldown = 3f;
     private bool ataqueDisponible = true;
+    // Evento Observer
+    public event Action<bool> OnAttackStateChanged;
+    // Permite consultar el estado actual
+    public bool AtaqueDisponible => ataqueDisponible;
 
     [Header("Burbuja (Player 1)")]
     public GameObject burbujaPrefab;
@@ -118,6 +123,10 @@ public class movePlayer : MonoBehaviour
         rb.constraints |= RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
         Cursor.lockState = CursorLockMode.Locked;
     }
+    private void Start()
+    {
+        OnAttackStateChanged?.Invoke(ataqueDisponible);
+    }
 
     private void OnMira(InputValue context)
     {
@@ -169,6 +178,9 @@ public class movePlayer : MonoBehaviour
                 if (segundoSalto)
                 {
                     StartCoroutine(activartornado());
+                    Vector3 velocidad = rb.linearVelocity;
+                    velocidad.y = 0f;
+                    rb.linearVelocity = velocidad;
                     rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
                     segundoSalto = false;
                 }
@@ -195,9 +207,19 @@ public class movePlayer : MonoBehaviour
 
     IEnumerator CooldownAttack()
     {
+        // Comienza el cooldown
         ataqueDisponible = false;
+
+        // Notificar a los observadores
+        OnAttackStateChanged?.Invoke(false);
+
         yield return new WaitForSeconds(attackCooldown);
+
+        // Termina el cooldown
         ataqueDisponible = true;
+
+        // Notificar que vuelve a estar disponible
+        OnAttackStateChanged?.Invoke(true);
     }
 
     IEnumerator DashRayoEspecial()
@@ -637,7 +659,7 @@ public class movePlayer : MonoBehaviour
 
         if (!audioSource.isPlaying)
         {
-            int aleatorio = Random.Range(0, 2);
+            int aleatorio = UnityEngine.Random.Range(0, 2);
             audioSource.clip = audioClip[aleatorio];
             audioSource.Play();
         }
