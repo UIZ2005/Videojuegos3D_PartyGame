@@ -285,7 +285,7 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 491764135047224381}
   serializedVersion: 8
-  lengthInSec: 5
+  lengthInSec: 4
   simulationSpeed: 1
   stopAction: 0
   cullingMode: 0
@@ -413,7 +413,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2.91
+      scalar: 2.9
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -467,7 +467,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.230509, g: 0.565447, b: 0.6981132, a: 1}
+      maxColor: {r: 0.3915094, g: 0.9430293, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -531,7 +531,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.58
+      scalar: 0.64
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -5026,7 +5026,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e823cd5b5d27c0f4b8256e7c12ee3e6d, type: 2}
+  - {fileID: 2100000, guid: df33853bbf7c18d46aba209409c63979, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5952,7 +5952,7 @@ MonoBehaviour:
   vaivenVelocidad: 8.6
   modoBrillo: 1
   propiedadIntensidad: _GlowStrength
-  multiplicadorGolpe: 5.91
+  multiplicadorGolpe: 6.64
   velocidadApagado: 2
   propiedadColor: _EmissionColor
   colorBrillo: {r: 0.35748026, g: 1.9995075, b: 3.031433, a: 1}
@@ -5963,7 +5963,9 @@ MonoBehaviour:
   fuenteAudio: {fileID: 9174253610132662595}
   sonidoRebote: {fileID: 8300000, guid: 33ae4fb5f585ace46894ca2789a9d7e1, type: 3}
   velocidadMinima: 0.2
-  mostrarMensajes: 0
+  volumenMinimo: 1
+  tiempoEntreEfectos: 0.1
+  mostrarMensajes: 1
 --- !u!82 &9174253610132662595
 AudioSource:
   m_ObjectHideFlags: 0

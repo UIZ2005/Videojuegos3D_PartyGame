@@ -55,7 +55,12 @@ public class FlorRebote : MonoBehaviour
     [SerializeField] private ParticleSystem particulasPolen; // hijo, con Play On Awake desmarcado
     [SerializeField] private AudioSource fuenteAudio;
     [SerializeField] private AudioClip sonidoRebote;
-    [SerializeField] private float velocidadMinima = 1.5f;  // caídas más suaves no disparan polen/sonido/brillo
+    [Tooltip("Desde qué velocidad de caída salen brillo, polen y sonido. 0.3 = casi cualquier salto (pero no al caminar encima)")]
+    [SerializeField] private float velocidadMinima = 0.3f;
+    [Tooltip("Volumen mínimo del sonido aunque la caída sea suave (0 a 1)")]
+    [SerializeField, Range(0f, 1f)] private float volumenMinimo = 0.6f;
+    [Tooltip("Tiempo mínimo entre efectos, para que no se repitan dos veces en el mismo aterrizaje")]
+    [SerializeField] private float tiempoEntreEfectos = 0.15f;
 
     private Vector3 escalaBase;
     private Quaternion rotacionBase;
@@ -64,12 +69,16 @@ public class FlorRebote : MonoBehaviour
     private float destello;
     private float fase;
     private float ultimoContacto = -1f;
+    private float ultimoEfecto = -10f;
 
     private Renderer[] renders;
     private MaterialPropertyBlock mpb;
     private int idColor;
     private int idIntensidad;
     private float[] intensidadBase;
+
+    [Tooltip("Qué tan inclinada puede estar la superficie donde cae para contar como 'encima' (en grados). 60 = casi cualquier parte de arriba")]
+    [SerializeField] private float anguloMaxEncima = 60f;
 
     [Header("Depuración")]
     [SerializeField] private bool mostrarMensajes = false;
@@ -99,7 +108,7 @@ public class FlorRebote : MonoBehaviour
         if (mostrarMensajes)
             Debug.Log($"[FlorRebote] {name} tocó a {col.gameObject.name} (vel {col.relativeVelocity.y:0.0})");
 
-        if (!EsJugadorEncima(col, out Vector3 punto, out Collider miCollider)) return;
+        if (!EsJugadorEncima(col, true, out Vector3 punto, out Collider miCollider)) return;
 
         float velocidad = Mathf.Abs(col.relativeVelocity.y);
 
@@ -119,8 +128,9 @@ public class FlorRebote : MonoBehaviour
             Debug.Log($"[FlorRebote] Caída a {velocidad:0.0} m/s " +
                       (velocidad >= velocidadMinima ? "→ efectos ✔" : $"→ muy suave (mínimo {velocidadMinima})"));
 
-        if (velocidad >= velocidadMinima)
+        if (velocidad >= velocidadMinima && Time.time - ultimoEfecto >= tiempoEntreEfectos)
         {
+            ultimoEfecto = Time.time;
             destello = 1f;
 
             if (particulasPolen != null)
@@ -132,7 +142,8 @@ public class FlorRebote : MonoBehaviour
             if (fuenteAudio != null && sonidoRebote != null)
             {
                 fuenteAudio.pitch = Random.Range(0.9f, 1.15f);
-                fuenteAudio.PlayOneShot(sonidoRebote, Mathf.Clamp01(velocidad / 8f));
+                float volumen = Mathf.Lerp(volumenMinimo, 1f, Mathf.Clamp01(velocidad / 8f));
+                fuenteAudio.PlayOneShot(sonidoRebote, volumen);
             }
 
             if (impulsoJugador > 0f)
@@ -146,24 +157,42 @@ public class FlorRebote : MonoBehaviour
 
     void OnCollisionStay(Collision col)
     {
-        if (EsJugadorEncima(col, out _, out _))
+        if (EsJugadorEncima(col, false, out _, out _))
             ultimoContacto = Time.time;
     }
 
     // ¿Es un jugador y está tocando la parte de arriba de la flor?
-    private bool EsJugadorEncima(Collision col, out Vector3 punto, out Collider miCollider)
+    // Mira hacia dónde apunta la superficie en el punto de contacto: si apunta hacia arriba,
+    // el jugador está encima (funciona con cualquier forma de collider, incluso pétalos inclinados).
+    private bool EsJugadorEncima(Collision col, bool registrar, out Vector3 punto, out Collider miCollider)
     {
         punto = Vector3.zero;
         miCollider = null;
         if (col.rigidbody == null || !col.rigidbody.TryGetComponent(out movePlayer _)) return false;
-        if (col.contactCount == 0) return false;
 
-        ContactPoint contacto = col.GetContact(0);
-        miCollider = contacto.thisCollider;
-        punto = contacto.point;
+        Vector3 centroJugador = col.collider.bounds.center;
+        float minimoArriba = Mathf.Cos(anguloMaxEncima * Mathf.Deg2Rad);
 
-        // Solo cuenta si toca de la mitad para arriba (no si choca de lado o por debajo)
-        return punto.y >= miCollider.bounds.center.y;
+        for (int i = 0; i < col.contactCount; i++)
+        {
+            ContactPoint c = col.GetContact(i);
+
+            // La normal puede venir en un sentido u otro: la orientamos hacia el jugador
+            Vector3 n = c.normal;
+            if (Vector3.Dot(n, centroJugador - c.point) < 0f) n = -n;
+
+            if (n.y >= minimoArriba)
+            {
+                punto = c.point;
+                miCollider = c.thisCollider;
+                return true;
+            }
+        }
+
+        if (registrar && mostrarMensajes)
+            Debug.Log($"[FlorRebote] {name}: el jugador tocó la flor de lado o por debajo");
+
+        return false;
     }
 
     void Update()
