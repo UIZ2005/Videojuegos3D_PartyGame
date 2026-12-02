@@ -11387,9 +11387,9 @@ MonoBehaviour:
     personaje: {fileID: 1799518300}
     nombre: {fileID: 505041017}
     iconoHabilidad1: {fileID: 1297159970}
-    textoHabilidad1: {fileID: 0}
+    textoHabilidad1: {fileID: 1009605007}
     iconoHabilidad2: {fileID: 538617591}
-    textoHabilidad2: {fileID: 0}
+    textoHabilidad2: {fileID: 1685066000}
   - panel: {fileID: 1450464628}
     canvasGroup: {fileID: 1450464632}
     borde: {fileID: 1276313290}
@@ -11397,9 +11397,9 @@ MonoBehaviour:
     personaje: {fileID: 280045836}
     nombre: {fileID: 1531507819}
     iconoHabilidad1: {fileID: 1193650894}
-    textoHabilidad1: {fileID: 0}
+    textoHabilidad1: {fileID: 614220280}
     iconoHabilidad2: {fileID: 1670714621}
-    textoHabilidad2: {fileID: 0}
+    textoHabilidad2: {fileID: 2101389667}
   - panel: {fileID: 813263125}
     canvasGroup: {fileID: 813263129}
     borde: {fileID: 1891199242}
@@ -11407,9 +11407,9 @@ MonoBehaviour:
     personaje: {fileID: 1310863611}
     nombre: {fileID: 518170208}
     iconoHabilidad1: {fileID: 1511022570}
-    textoHabilidad1: {fileID: 0}
+    textoHabilidad1: {fileID: 2145107248}
     iconoHabilidad2: {fileID: 801109485}
-    textoHabilidad2: {fileID: 0}
+    textoHabilidad2: {fileID: 1841052575}
   - panel: {fileID: 309186895}
     canvasGroup: {fileID: 309186899}
     borde: {fileID: 523481026}
@@ -11417,48 +11417,48 @@ MonoBehaviour:
     personaje: {fileID: 1085874318}
     nombre: {fileID: 1143385962}
     iconoHabilidad1: {fileID: 954109336}
-    textoHabilidad1: {fileID: 0}
+    textoHabilidad1: {fileID: 1040637499}
     iconoHabilidad2: {fileID: 1669131501}
-    textoHabilidad2: {fileID: 0}
+    textoHabilidad2: {fileID: 2145999958}
   characterVisuals:
-  - nombrePersonaje: AGUA
+  - nombrePersonaje: Agua
     colorElemento: {r: 1, g: 1, b: 1, a: 1}
     personaje: {fileID: 21300000, guid: ffaeef71ddff69d4cbcd0d84a8b1ae83, type: 3}
     nombre: {fileID: 21300000, guid: edc775d9f55cabe48b4566e54b12f509, type: 3}
     iconoHabilidad1: {fileID: 21300000, guid: efd2b03188be7d2408180b2466214b2a, type: 3}
-    textoHabilidad1: {fileID: 21300000, guid: 0309bbbaf63669544bfb0a5ef25d1960, type: 3}
+    textoHabilidad1: Lanza una gota que inmoviliza a los rivales.
     iconoHabilidad2: {fileID: 21300000, guid: a7ce6e2ecca15044c93ce8cbd23bd23a, type: 3}
-    textoHabilidad2: {fileID: 21300000, guid: d0b8b646d9138334097e1d0c84db6d1d, type: 3}
+    textoHabilidad2: "\u201CSoy la restauraci\xF3n de la naturaleza en hueso.\u201D"
     fondo: {fileID: 21300000, guid: 28a19cab55a15594299249e93c0d377d, type: 3}
     characterPrefab: {fileID: 1188682010197764835, guid: f4e39d783a4d8dd4d8767d25bde29a3d, type: 3}
-  - nombrePersonaje: FUEGO
+  - nombrePersonaje: Fuego
     colorElemento: {r: 1, g: 1, b: 1, a: 1}
     personaje: {fileID: 21300000, guid: 8a432665e7ca8e445a8e444f7fdfb4b1, type: 3}
     nombre: {fileID: 21300000, guid: b7e13a9360863f149a92b153d1828abf, type: 3}
     iconoHabilidad1: {fileID: 21300000, guid: 3abb57887a8e5cd4c8817245fae6249d, type: 3}
-    textoHabilidad1: {fileID: 21300000, guid: dd3db0e660665c443855b202133133c1, type: 3}
+    textoHabilidad1: "Corre r\xE1pido dejando un rastro de llamas por el camino."
     iconoHabilidad2: {fileID: 21300000, guid: e361a42e4b5bc2c4c8594a59395bcf9f, type: 3}
-    textoHabilidad2: {fileID: 21300000, guid: 3e06c1710d44b094b9f89073b9b61650, type: 3}
+    textoHabilidad2: "\u201CSolo me gusta ver todo arder.\u201D"
     fondo: {fileID: 21300000, guid: 1f6e3693af68cf3419efdddcc76f2d23, type: 3}
     characterPrefab: {fileID: 1448942656311834678, guid: 15f5324027d92d447bf19f20ff4794bf, type: 3}
-  - nombrePersonaje: AIRE
+  - nombrePersonaje: Aire
     colorElemento: {r: 1, g: 1, b: 1, a: 1}
     personaje: {fileID: 21300000, guid: 04542abf388c39f43a6dc5fbe862d8d5, type: 3}
     nombre: {fileID: 21300000, guid: 2d4cceaa5e93b4f4e9e804513f4dd37b, type: 3}
     iconoHabilidad1: {fileID: 21300000, guid: a8bdb1d15743961458f4700a2d093890, type: 3}
-    textoHabilidad1: {fileID: 21300000, guid: 5cbc2f28204d98a43aee9ce7efc17e0f, type: 3}
+    textoHabilidad1: "Doble salto para volar por los aires m\xE1s lejos."
     iconoHabilidad2: {fileID: 21300000, guid: 18e5d1a97669254498e2463d59de4ba9, type: 3}
-    textoHabilidad2: {fileID: 21300000, guid: b2215acee04a431469d2e5133c48199d, type: 3}
+    textoHabilidad2: "\u201CEl viento es la forma m\xE1s bonita de fluir con la naturaleza.\u201D"
     fondo: {fileID: 21300000, guid: e032b90207a647347a109b1820028a6c, type: 3}
     characterPrefab: {fileID: 2244001783083291866, guid: ca737142d682f10449937bd91db9cb00, type: 3}
-  - nombrePersonaje: RAYO
+  - nombrePersonaje: Rayo
     colorElemento: {r: 1, g: 1, b: 1, a: 1}
     personaje: {fileID: 21300000, guid: b5cad190822a815479ab614ba563a8cd, type: 3}
     nombre: {fileID: 21300000, guid: b4db9a40d504ba249997481f3f262285, type: 3}
     iconoHabilidad1: {fileID: 21300000, guid: fea20d9268a4758408cd90c30ef0faf8, type: 3}
-    textoHabilidad1: {fileID: 21300000, guid: bb3d1fa819ec4884198103e1fff10a03, type: 3}
+    textoHabilidad1: "Dash el\xE9ctrico que deja a todos atr\xE1s."
     iconoHabilidad2: {fileID: 21300000, guid: c5157e1c8b9ab634ea8ca5f45fb5fa65, type: 3}
-    textoHabilidad2: {fileID: 21300000, guid: a1865ba8a550b2e4ba224480211a0aa8, type: 3}
+    textoHabilidad2: "\u201CNadie brilla como yo, soy pura electricidad.\u201D"
     fondo: {fileID: 21300000, guid: aa4d7dc38dcc0094ba2449c241b37ecd, type: 3}
     characterPrefab: {fileID: 2908183966257414267, guid: 039002bb7c254904f85ee7851a892f01, type: 3}
   btnIniciar: {fileID: 1534926183}

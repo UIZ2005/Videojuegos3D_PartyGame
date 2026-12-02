@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 // ==========================================
 // PLAYER SELECTION MANAGER
@@ -35,10 +36,10 @@ public class PlayerSelectionManager : MonoBehaviour
         public RawImage nombre;
 
         public RawImage iconoHabilidad1;
-        public RawImage textoHabilidad1;
+        public TMP_Text textoHabilidad1;
 
         public RawImage iconoHabilidad2;
-        public RawImage textoHabilidad2;
+        public TMP_Text textoHabilidad2;
     }
 
     // ==========================================
@@ -59,10 +60,10 @@ public class PlayerSelectionManager : MonoBehaviour
         public Sprite nombre;
 
         public Sprite iconoHabilidad1;
-        public Sprite textoHabilidad1;
+        [TextArea(2, 5)] public string textoHabilidad1;
 
         public Sprite iconoHabilidad2;
-        public Sprite textoHabilidad2;
+        [TextArea(2, 5)] public string textoHabilidad2;
 
         [Header("Fondo de la tarjeta")]
         public Sprite fondo;
@@ -374,6 +375,18 @@ public class PlayerSelectionManager : MonoBehaviour
     }
 
     // ==========================================
+    // ASIGNAR TEXTO A TEXTMESHPRO
+    // ==========================================
+
+    private void SetTexto(TMP_Text target, string texto)
+    {
+        if (target == null)
+            return;
+
+        target.text = texto ?? string.Empty;
+    }
+
+    // ==========================================
     // LIMPIAR INTERFAZ
     // ==========================================
 
@@ -388,10 +401,10 @@ public class PlayerSelectionManager : MonoBehaviour
         SetSprite(card.nombre, null);
 
         SetSprite(card.iconoHabilidad1, null);
-        SetSprite(card.textoHabilidad1, null);
+        SetTexto(card.textoHabilidad1, "");
 
         SetSprite(card.iconoHabilidad2, null);
-        SetSprite(card.textoHabilidad2, null);
+        SetTexto(card.textoHabilidad2, "");
 
         if (card.panel != null)
         {
@@ -687,10 +700,10 @@ public class PlayerSelectionManager : MonoBehaviour
         SetSprite(card.nombre, character.nombre);
 
         SetSprite(card.iconoHabilidad1, character.iconoHabilidad1);
-        SetSprite(card.textoHabilidad1, character.textoHabilidad1);
+        SetTexto(card.textoHabilidad1, character.textoHabilidad1);
 
         SetSprite(card.iconoHabilidad2, character.iconoHabilidad2);
-        SetSprite(card.textoHabilidad2, character.textoHabilidad2);
+        SetTexto(card.textoHabilidad2, character.textoHabilidad2);
 
         if (card.panel != null)
         {
