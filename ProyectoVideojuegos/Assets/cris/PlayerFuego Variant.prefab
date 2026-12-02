@@ -324,6 +324,14 @@ PrefabInstance:
       propertyPath: m_CollisionDetection
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6110229401879218028, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.092
+      objectReference: {fileID: 0}
+    - target: {fileID: 6110229401879218028, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.662
+      objectReference: {fileID: 0}
     - target: {fileID: 6639252024933799655, guid: 39d60b615185b6546b2bacaa1c93db4b, type: 3}
       propertyPath: m_Radius
       value: 0.47927642
@@ -585,7 +593,7 @@ MonoBehaviour:
   fuerzaDash: 20
   duracionDash: 0.35
   radioGolpe: 1.2
-  fuerzaEmpuje: 10
+  fuerzaEmpuje: 8
   fuerzaArriba: 2
   tiempoAturdido: 0.6
   capasGolpe:
