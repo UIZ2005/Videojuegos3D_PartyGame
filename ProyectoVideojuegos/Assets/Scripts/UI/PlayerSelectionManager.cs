@@ -87,6 +87,8 @@ public class PlayerSelectionManager : MonoBehaviour
 
         public int lastHorizontalDirection;
 
+        public float lastStepTime = -10f;
+
         public int joinedFrame;
     }
 
@@ -114,6 +116,13 @@ public class PlayerSelectionManager : MonoBehaviour
     public float alphaConfirmado = 1f;
     public float velocidadAnimacion = 12f;
     public float velocidadPulso = 4f;
+
+    [Header("NAVEGACIÓN")]
+    [Tooltip("Tiempo mínimo entre un cambio de personaje y el siguiente. Evita que una sola pulsación avance dos personajes.")]
+    public float tiempoEntrePasos = 0.2f;
+
+    [Tooltip("Muestra en la consola cada cambio de personaje (para depurar).")]
+    public bool mostrarMensajesNavegacion = false;
 
     [Header("SONIDOS DE SELECCIÓN")]
 
@@ -466,16 +475,20 @@ public class PlayerSelectionManager : MonoBehaviour
             return;
 
         Vector2 movement = context.ReadValue<Vector2>();
-        int direction = 0;
+        float x = movement.x;
+        int direction;
 
-        if (movement.x < -0.5f)
+        // Zona muerta con "histéresis": hay que pasar de 0.6 para avanzar
+        // y volver por debajo de 0.3 para poder avanzar otra vez.
+        // Así el temblor de un stick o eventos repetidos no cuentan como otra pulsación.
+        if (x < -0.6f)
             direction = -1;
-        else if (movement.x > 0.5f)
+        else if (x > 0.6f)
             direction = 1;
-
-        if (direction == 0)
+        else
         {
-            players[playerIndex].lastHorizontalDirection = 0;
+            if (Mathf.Abs(x) < 0.3f)
+                players[playerIndex].lastHorizontalDirection = 0;
             return;
         }
 
@@ -483,6 +496,12 @@ public class PlayerSelectionManager : MonoBehaviour
             return;
 
         players[playerIndex].lastHorizontalDirection = direction;
+
+        // Si llega otro evento casi al mismo tiempo (doble disparo), se ignora
+        if (Time.unscaledTime - players[playerIndex].lastStepTime < tiempoEntrePasos)
+            return;
+
+        players[playerIndex].lastStepTime = Time.unscaledTime;
         NavigateCharacter(playerIndex, direction);
     }
 
@@ -659,6 +678,10 @@ public class PlayerSelectionManager : MonoBehaviour
 
                 players[playerIndex].characterIndex = currentIndex;
                 RefreshPlayerUI(playerIndex);
+
+                if (mostrarMensajesNavegacion)
+                    Debug.Log($"[Selección] Jugador {playerIndex + 1} ({players[playerIndex].device.displayName}) " +
+                              $"dirección {direction} → personaje {currentIndex} ({characterVisuals[currentIndex].nombrePersonaje})");
 
                 // Suena solo cuando la carta cambia realmente.
                 if (currentIndex != indiceAnterior)
