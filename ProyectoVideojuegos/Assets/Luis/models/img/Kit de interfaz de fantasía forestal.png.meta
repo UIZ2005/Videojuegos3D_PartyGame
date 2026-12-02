@@ -236,9 +236,9 @@ TextureImporter:
       name: "Kit de interfaz de fantas\xEDa forestal_5"
       rect:
         serializedVersion: 2
-        x: 250
+        x: 467
         y: 622
-        width: 441
+        width: 219
         height: 163
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
