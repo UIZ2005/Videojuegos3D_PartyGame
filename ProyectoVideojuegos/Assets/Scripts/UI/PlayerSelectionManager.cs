@@ -864,7 +864,7 @@ public class PlayerSelectionManager : MonoBehaviour
         if (!PrepareMatchConfiguration())
             return;
 
-        SceneManager.LoadScene("EscenaJuego");
+        SceneManager.LoadScene("CinematicaInicial");
     }
 
     // ==========================================

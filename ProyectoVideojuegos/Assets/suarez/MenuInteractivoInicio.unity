@@ -2104,6 +2104,7 @@ GameObject:
   - component: {fileID: 492961789}
   - component: {fileID: 492961788}
   - component: {fileID: 492961787}
+  - component: {fileID: 492961790}
   m_Layer: 5
   m_Name: PanelTutorial
   m_TagString: Untagged
@@ -2189,9 +2190,23 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 2.1995, y: 1.2697}
+  m_SizeDelta: {x: 52.1378, y: 43.1886}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &492961790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492961786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9a6259c8bd8e1546adb3fd7379bf3ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuNavigation
+  firstSelectedButton: {fileID: 1667568354}
+  IsInteractable: 0
 --- !u!1001 &498533206
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9767,7 +9782,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Enredadera
+  m_text: Enrredadera
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 10798f03e75596240bafbd736325bb7b, type: 2}
   m_sharedMaterial: {fileID: -1409012996284735984, guid: 10798f03e75596240bafbd736325bb7b, type: 2}
@@ -12084,7 +12099,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 834.3875, y: 471}
+  m_AnchoredPosition: {x: 747, y: 452}
   m_SizeDelta: {x: 285.544, y: 81.224}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1249279323
@@ -25905,7 +25920,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 821, y: 479}
+  m_AnchoredPosition: {x: 733.61255, y: 460}
   m_SizeDelta: {x: 270.316, y: 77.821}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1673048276
@@ -25994,7 +26009,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -0.72978973, w: 0}
+  m_margin: {x: 2.8099365, y: 0, z: -0.72978973, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -32037,7 +32052,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Enredadera
+  m_text: Enrredadera
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 10798f03e75596240bafbd736325bb7b, type: 2}
   m_sharedMaterial: {fileID: -1409012996284735984, guid: 10798f03e75596240bafbd736325bb7b, type: 2}
@@ -32203,6 +32218,7 @@ GameObject:
   - component: {fileID: 1904430652}
   - component: {fileID: 1904430651}
   - component: {fileID: 1904430650}
+  - component: {fileID: 1904430653}
   m_Layer: 5
   m_Name: PanelPowerUpsTutorial
   m_TagString: Untagged
@@ -32289,9 +32305,23 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 2.199524, y: -10.161987}
+  m_SizeDelta: {x: 52.1379, y: 20.325}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1904430653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904430649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9a6259c8bd8e1546adb3fd7379bf3ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuNavigation
+  firstSelectedButton: {fileID: 1222709156}
+  IsInteractable: 0
 --- !u!1 &1907625328
 GameObject:
   m_ObjectHideFlags: 0

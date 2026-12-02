@@ -9,8 +9,8 @@ EditorBuildSettings:
     path: Assets/suarez/MenuInteractivoInicio.unity
     guid: 045958df3ff48b649bce6369c46b7a11
   - enabled: 1
-    path: Assets/cris/EscenaSeleccion.unity
-    guid: 113d8b1c2388dd6499d42a30de3aae70
+    path: Assets/cris/CinematicaInicial.unity
+    guid: 4f761f8c9a20b9a4488cf55d77bc3bcb
   - enabled: 1
     path: Assets/cris/EscenaJuego.unity
     guid: e304611ec86975e47b7f4fb4a506d3fe
