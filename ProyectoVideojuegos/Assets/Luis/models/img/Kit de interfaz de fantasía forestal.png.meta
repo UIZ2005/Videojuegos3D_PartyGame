@@ -1,0 +1,766 @@
+fileFormatVersion: 2
+guid: 138315105e3326b40a57acda6502ba97
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_0"
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 806
+        width: 358
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32df5438a6a25ef438c7351e94bb4f89
+      internalID: -493109365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_1"
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 800
+        width: 341
+        height: 201
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1570242de7e3b7542a83f222d1e604df
+      internalID: 937251836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_2"
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 800
+        width: 370
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a18205dfc2e21f849ac79d2c1b39c021
+      internalID: -1151409742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_3"
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 798
+        width: 336
+        height: 207
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4c41fba3668ec84db68a2b4786b37b6
+      internalID: -2001622390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_4"
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 622
+        width: 217
+        height: 163
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fda50eae73d64e247979aa3442ee0cbe
+      internalID: 668250755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_5"
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 622
+        width: 441
+        height: 163
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3d90782fa64baa419874eba1fad7560
+      internalID: -150703704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_6"
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 622
+        width: 195
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f5e8e12d5324b242ad0242b1c8e57f7
+      internalID: 2049221978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_7"
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 620
+        width: 621
+        height: 165
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a298ca8c88ceb62418eb309786c853f6
+      internalID: 1515273519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_8"
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 462
+        width: 176
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e1bd3831d16eb64b839d5ed8fa7c8dc
+      internalID: 29323527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_9"
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 463
+        width: 207
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59768957380c0a94ebfb1c1cb3f7dda9
+      internalID: 1888137471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_10"
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 462
+        width: 163
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6972fc0a62f85ea4192d4a723b1925af
+      internalID: 1559402246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_11"
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 460
+        width: 150
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cffeae4d5da41eb4f86f7c48c982d31a
+      internalID: -244729506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_12"
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 463
+        width: 147
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88fa3fdb384d7834e877e636146ef0d4
+      internalID: 1595232556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_13"
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 462
+        width: 148
+        height: 142
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a813e44b77302643b173af754db9ef7
+      internalID: -23751937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_14"
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 462
+        width: 150
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31f52fcd0db820546aa67f6ed3c4ef8f
+      internalID: 1239905028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_15"
+      rect:
+        serializedVersion: 2
+        x: 1331
+        y: 462
+        width: 169
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d64e0fa3b4756ff42b22320b3799c1cf
+      internalID: -1797795653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_16"
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 0
+        width: 738
+        height: 218
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eb4e622584820548ba4818cbeb189fb
+      internalID: -683483218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_17"
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 329
+        width: 297
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4434e631741940d42a6f5284472bd717
+      internalID: 1480640709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_18"
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 336
+        width: 385
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c05c47f495d67f438685d852cfbd337
+      internalID: 216454796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_19"
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 230
+        width: 51
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 189acb0521256654690c93b8e1844068
+      internalID: 1466150239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_20"
+      rect:
+        serializedVersion: 2
+        x: 1427
+        y: 222
+        width: 91
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03e62ca89919d7b41a91fdb174016d88
+      internalID: 830324003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_21"
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 222
+        width: 212
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0170b71f611ffa94e8d03cc766d1f69c
+      internalID: 1934498790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_22"
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 232
+        width: 150
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ad001def2c462e4896fa199b3a1c895
+      internalID: 716456256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_23"
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 228
+        width: 7
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e26f6330954e914696ebcc0ababce15
+      internalID: 1524859348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_24"
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 22
+        width: 208
+        height: 164
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee69ae105ac5a244e8172f8ae5c96783
+      internalID: 1688773531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_25"
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 36
+        width: 188
+        height: 147
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb51a6315ab928c429e4fbe81bec8532
+      internalID: -1104918422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Kit de interfaz de fantas\xEDa forestal_26"
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 16
+        width: 323
+        height: 195
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bd88cd85a2da7846bc9009ee0deaa0d
+      internalID: 53587885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 795b002c053c02e42a6b54f3413faf9f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      "Kit de interfaz de fantas\xEDa forestal_0": -493109365
+      "Kit de interfaz de fantas\xEDa forestal_1": 937251836
+      "Kit de interfaz de fantas\xEDa forestal_10": 1559402246
+      "Kit de interfaz de fantas\xEDa forestal_11": -244729506
+      "Kit de interfaz de fantas\xEDa forestal_12": 1595232556
+      "Kit de interfaz de fantas\xEDa forestal_13": -23751937
+      "Kit de interfaz de fantas\xEDa forestal_14": 1239905028
+      "Kit de interfaz de fantas\xEDa forestal_15": -1797795653
+      "Kit de interfaz de fantas\xEDa forestal_16": -683483218
+      "Kit de interfaz de fantas\xEDa forestal_17": 1480640709
+      "Kit de interfaz de fantas\xEDa forestal_18": 216454796
+      "Kit de interfaz de fantas\xEDa forestal_19": 1466150239
+      "Kit de interfaz de fantas\xEDa forestal_2": -1151409742
+      "Kit de interfaz de fantas\xEDa forestal_20": 830324003
+      "Kit de interfaz de fantas\xEDa forestal_21": 1934498790
+      "Kit de interfaz de fantas\xEDa forestal_22": 716456256
+      "Kit de interfaz de fantas\xEDa forestal_23": 1524859348
+      "Kit de interfaz de fantas\xEDa forestal_24": 1688773531
+      "Kit de interfaz de fantas\xEDa forestal_25": -1104918422
+      "Kit de interfaz de fantas\xEDa forestal_26": 53587885
+      "Kit de interfaz de fantas\xEDa forestal_3": -2001622390
+      "Kit de interfaz de fantas\xEDa forestal_4": 668250755
+      "Kit de interfaz de fantas\xEDa forestal_5": -150703704
+      "Kit de interfaz de fantas\xEDa forestal_6": 2049221978
+      "Kit de interfaz de fantas\xEDa forestal_7": 1515273519
+      "Kit de interfaz de fantas\xEDa forestal_8": 29323527
+      "Kit de interfaz de fantas\xEDa forestal_9": 1888137471
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

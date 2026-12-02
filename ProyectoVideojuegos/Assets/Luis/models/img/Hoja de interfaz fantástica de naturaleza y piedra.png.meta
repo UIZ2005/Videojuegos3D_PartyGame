@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 2c80567a64bdf4741b5d355dc50cdb39
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 526
+        width: 784
+        height: 473
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94cef26ca67e7e845b4cbb90d26f853e
+      internalID: 1790637955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_1"
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 976
+        width: 55
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7273b57519cc67d4fae55f205073cf7f
+      internalID: -1956346516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_2"
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 962
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac9afac5c797cd442b4a13d44b65a2bc
+      internalID: -1518830032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_3"
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 696
+        width: 691
+        height: 305
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d27d876e60c30c24c84dfa5badd88c18
+      internalID: -267264231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_4"
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 514
+        width: 705
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 297e308f35e9f034aaf87601ffbbc080
+      internalID: -1708864772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_5"
+      rect:
+        serializedVersion: 2
+        x: 1233
+        y: 688
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e3c38b26b323a14d929f78c81e560db
+      internalID: -1785260868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_6"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 318
+        width: 750
+        height: 217
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecade6a2635670d4f88bb8316473b0a7
+      internalID: -1825684667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_7"
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 329
+        width: 728
+        height: 182
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da8e14db9af5e0048be61d26002edb35
+      internalID: -1977491208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_8"
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 178
+        width: 301
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b05f6db3f81d5c24fad00e5e96c8e5d1
+      internalID: -1640434550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_9"
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 172
+        width: 339
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30f48952af4430d4b9f7607706a719e9
+      internalID: -1509058214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_10"
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 0
+        width: 376
+        height: 319
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64aa3488c866ce345a41d67eeeb90e9d
+      internalID: 1091952861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_11"
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 154
+        width: 192
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1046507b7d22f59438b39d6c88f35e61
+      internalID: 473275605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_12"
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 152
+        width: 183
+        height: 171
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb6ee3a1707102448a248b006221c5b0
+      internalID: -280418979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_13"
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 14
+        width: 212
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c5c229a89e4b1d48adf9e419af4f92c
+      internalID: -44764438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_14"
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 0
+        width: 205
+        height: 169
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d41742b50b2f9d4f911ebd3631e4ef5
+      internalID: 993344681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_15"
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 17
+        width: 184
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f60e7d144097b041a78bb54b06a7117
+      internalID: 787018118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_16"
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 34
+        width: 332
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 813cab09da25c404e9b08b1b4e720d12
+      internalID: 152366119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de interfaz fant\xE1stica de naturaleza y piedra_17"
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 58
+        width: 224
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee25ede154a9a96499224a865d57ecfe
+      internalID: -1979359357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 96488af979e91914bbebd46b8190bd56
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_0": 1790637955
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_1": -1956346516
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_10": 1091952861
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_11": 473275605
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_12": -280418979
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_13": -44764438
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_14": 993344681
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_15": 787018118
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_16": 152366119
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_17": -1979359357
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_2": -1518830032
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_3": -267264231
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_4": -1708864772
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_5": -1785260868
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_6": -1825684667
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_7": -1977491208
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_8": -1640434550
+      "Hoja de interfaz fant\xE1stica de naturaleza y piedra_9": -1509058214
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
