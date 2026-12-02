@@ -578,6 +578,12 @@ public class movePlayer : MonoBehaviour
         bloqueadoPorPoder = bloquear;
     }
 
+
+    // Lo llama un PoderElemental para que el UI del ataque se actualice
+    public void NotificarEstadoPoder(bool disponible)
+    {
+        OnAttackStateChanged?.Invoke(disponible);
+    }
     public Vector3 DireccionInput()
     {
         if (camara == null) return transform.forward;

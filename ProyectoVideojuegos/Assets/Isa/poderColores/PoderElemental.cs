@@ -29,10 +29,16 @@ public abstract class PoderElemental : MonoBehaviour
     private IEnumerator Ciclo()
     {
         disponible = false;
+        jugador.NotificarEstadoPoder(false);   // el ícono se pone gris
+
         yield return Ejecutar();
         yield return new WaitForSeconds(cooldown);
+
         disponible = true;
+        jugador.NotificarEstadoPoder(true);    // el ícono vuelve a su color
     }
+
+
 
     // Lo que hace el poder (el cooldown empieza cuando termina)
     protected abstract IEnumerator Ejecutar();
@@ -44,6 +50,7 @@ public abstract class PoderElemental : MonoBehaviour
     {
         StopAllCoroutines();
         disponible = true;
+        if (jugador != null) jugador.NotificarEstadoPoder(true);
         AlInterrumpir();
     }
 }
