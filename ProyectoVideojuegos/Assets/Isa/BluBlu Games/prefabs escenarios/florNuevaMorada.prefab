@@ -394,7 +394,6 @@ MonoBehaviour:
   hundimientoConPeso: 0.2
   fuerzaInclinacion: 50.2
   inclinacionMax: 18
-  impulsoJugador: 0
   vaivenGrados: 2
   vaivenVelocidad: 8.6
   modoBrillo: 1
@@ -406,13 +405,12 @@ MonoBehaviour:
   brilloBase: 1.93
   brilloGolpe: 55.9
   pulsoVelocidad: 6.98
-  particulasPolen: {fileID: 0}
   fuenteAudio: {fileID: 8947763730036856504}
   sonidoRebote: {fileID: 8300000, guid: 33ae4fb5f585ace46894ca2789a9d7e1, type: 3}
-  velocidadMinima: 0.2
+  velocidadMinima: 2
   volumenMinimo: 1
   tiempoEntreEfectos: 0.1
-  mostrarMensajes: 1
+  anguloMaxEncima: 60
 --- !u!82 &8947763730036856504
 AudioSource:
   m_ObjectHideFlags: 0
